@@ -288,3 +288,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. Try the AST desktop build on Jules's Mac (size, startup time, Settings switch, no temp folders left behind).
 - Budget: last 3 runs used about 35, 30 and 10 of 60; not all under half, so budget_minutes stays 60.
 - Questions for Jules: none new. Still open: deleting the merged branches (script in project files).
+
+### 2026-11-28
+
+- Minutes: ~10 of 60 active. Subagents: 1 (review of this log PR).
+- State: main green on all four workflows (24235b4, PR #62 fixed the Linux AppImage build). No open issues or PRs. INSTALL.md already covers #62's AppImage step.
+- Nothing shipped: every open item needs the Mac or Jules. The two known eval limits (minor loop read as its relative major, breakbeat half-time) are documented in EVALUATION.md and stalled without new features.
+- Next (all need the Mac or Jules):
+  1. Try AST on Jules's own crates (Mac via Remote Control): the eval number is FMA only.
+  2. Try the AST desktop build on Jules's Mac (size, startup time, Settings switch, no temp folders left behind).
+  3. README led by the CLI with real names from Jules's library (needs the Mac).
+- Budget: last 3 runs used about 30, 10 and 10 of 60; 30 is not under half, so budget_minutes stays 60. If the next run is also idle, it drops to 45.
+- Questions for Jules: should the app, desktop shell and README prose be renamed to Cratewise (CLI already is)? Still open: deleting the merged branches (script in project files).

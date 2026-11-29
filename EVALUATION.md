@@ -35,7 +35,7 @@ fails the run.
 
 | Suite | Data | What it measures | Baselines beside it |
 | --- | --- | --- | --- |
-| `beats-synthetic` | Rendered grooves, 13 groove/tempo pairs × 5 roughness variants × 3 kit seeds | Beat-type accuracy, tempo accuracy | – |
+| `beats-synthetic` | Rendered grooves, 13 groove/tempo pairs × 5 roughness variants × 3 kit seeds | Beat-type accuracy, tempo accuracy; breakbeats are the weakest groove, a known limit, see [Breakbeats](#breakbeats) | – |
 | `keys-synthetic` | Rendered chord progressions in all 24 keys, with and without drums | Key accuracy (MIREX weighted); `key_correct_minor_loop` stays at 0, a known limit, see [The minor loop](#the-minor-loop) | – |
 | `sorting-fma` | FMA small, 8 top-level genres, artist ids | Simulated libraries: see below | Majority folder, tempo only, logistic regression, kNN |
 | `sorting-fma-sub` | FMA medium, sub-genres with 40+ tracks | Same, at the granularity of a DJ's folders | Same |
@@ -60,6 +60,24 @@ reads is the same for both, and no key profile can get both right.
   starts a phrase, or the bass note under the downbeat), checked on
   GiantSteps, not tuned to this case.
 - The cadence progressions return to the tonic and test the key rule itself.
+
+### Breakbeats
+
+`breakbeat` has the lowest recall in `beats-synthetic` (22 of 30 in
+`eval/baselines/synthetic.json`). The 8 misses:
+
+- 128 BPM (4): read as `four_on_floor`, with the tempo tracked well off 128
+  (258 BPM in the three `rough` cases, 172 in one `humanized` case).
+- 170 BPM (4): three read as `half_time` at the right tempo, in three variants
+  but always with kit seed 8, so the kit's sound alone decides it. The fourth
+  (`noisy`) is read as `four_on_floor` at 235 BPM.
+
+Outside breakbeats, the `rough` variant doubles the tempo of slow grooves
+and then misreads the beat type: backbeats at 85 and 95 BPM as `half_time`
+(5 cases) and dembow at 95 as `four_on_floor` (2).
+
+- These are cases to check a rhythm change against, not targets to tune to.
+  A fix should hold on `tempo-giantsteps` (beat type per genre) as well as here.
 
 ### Simulated libraries
 

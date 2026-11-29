@@ -1,6 +1,6 @@
 # Daily project work
 
-budget_minutes: 60
+budget_minutes: 45
 
 Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 
@@ -300,3 +300,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. README led by the CLI with real names from Jules's library (needs the Mac).
 - Budget: last 3 runs used about 30, 10 and 10 of 60; 30 is not under half, so budget_minutes stays 60.
 - Questions for Jules: should the app, desktop shell and README prose be renamed to Cratewise (CLI already is)? Still open: deleting the merged branches (script in project files).
+
+### 2026-11-29
+
+- Minutes: ~15 of 60 active. Subagents: 1 (independent review of the PR).
+- State: main green on all four workflows (cdd5def). No open issues or PRs.
+- Shipped: EVALUATION.md "Breakbeats" section, the known beat-type misses from `eval/baselines/synthetic.json` (closes the gap noted on Nov 28). Docs only.
+- Next (all need the Mac or Jules):
+  1. Try AST on Jules's own crates (Mac via Remote Control): the eval number is FMA only.
+  2. Try the AST desktop build on Jules's Mac (size, startup time, Settings switch, no temp folders left behind).
+  3. README led by the CLI with real names from Jules's library (needs the Mac).
+- Budget: last 3 runs used about 10, 10 and 15 of 60, all under half, so budget_minutes drops from 60 to 45.
+- Questions for Jules: rename the app, desktop shell and README prose to Cratewise? Still open: deleting the merged branches (script in project files).

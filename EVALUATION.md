@@ -68,12 +68,13 @@ reads is the same for both, and no key profile can get both right.
 
 - 128 BPM (4): read as `four_on_floor`, with the tempo tracked well off 128
   (258 BPM in the three `rough` cases, 172 in one `humanized` case).
-- 170 BPM (4): three read as `half_time` at the right tempo, in three variants
-  but always with kit seed 8, so the kit's sound alone decides it. The fourth
-  (`noisy`) is read as `four_on_floor` at 235 BPM.
+- 170 BPM (4): three read as `half_time` at the right tempo, all with kit
+  seed 8 (`clean`, `humanized`, `deep_kit_with_pad`; seed 8 passes in `noisy`
+  and `rough`). The seed only changes the snare and hat noise, so the call is
+  fragile here. The fourth (`noisy`) is read as `four_on_floor` at 235 BPM.
 
-Outside breakbeats, the `rough` variant doubles the tempo of slow grooves
-and then misreads the beat type: backbeats at 85 and 95 BPM as `half_time`
+Outside breakbeats, the `rough` variant often doubles the tempo of slow grooves
+(7 of 9 cases at 85 and 95 BPM) and then misreads the beat type: backbeats at 85 and 95 BPM as `half_time`
 (5 cases) and dembow at 95 as `four_on_floor` (2).
 
 - These are cases to check a rhythm change against, not targets to tune to.

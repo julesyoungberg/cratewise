@@ -336,3 +336,12 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. README led by the CLI with real names from Jules's library (needs the Mac).
 - Budget: already at the minimum of 30; stays 30.
 - Questions for Jules: rename the app, desktop shell and README prose to Cratewise? Pause this daily run until the Mac work is unblocked? Still open: deleting the merged branches (script in project files); landing page values in `site/site.json`.
+
+### 2026-12-02
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues. PRs #66 and #67 (Nov 30 and Dec 1 logs) are green but unmerged: a permission check blocks the merge from the cloud and the decision card for #66 is unanswered. This entry is stacked on #67's branch and pushed without a PR, so the log PRs don't pile up.
+- Nothing shipped: fifth run in a row with nothing to do in the cloud.
+- Next (all need the Mac or Jules): same three as Dec 1 (AST on Jules's crates, AST desktop build on the Mac, CLI-first README with real library names).
+- Budget: at the minimum of 30; stays 30.
+- Questions for Jules: pause this daily run until the Mac work is unblocked? Merge #66 and #67? Rename the app, desktop shell and README prose to Cratewise?

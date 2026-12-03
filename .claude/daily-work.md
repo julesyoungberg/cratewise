@@ -345,3 +345,12 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 - Next (all need the Mac or Jules): same three as Dec 1 (AST on Jules's crates, AST desktop build on the Mac, CLI-first README with real library names).
 - Budget: at the minimum of 30; stays 30.
 - Questions for Jules: pause this daily run until the Mac work is unblocked? Merge #66 and #67? Rename the app, desktop shell and README prose to Cratewise?
+
+### 2026-12-03
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues. PRs #66 and #67 still green and unmerged. The Mac is not serving Remote Control. This entry is stacked on the Dec 2 branch and pushed without a PR.
+- Nothing shipped: sixth run in a row with nothing to do in the cloud.
+- Next (all need the Mac or Jules): same three as Dec 1.
+- Budget: at the minimum of 30; stays 30.
+- Questions for Jules: unchanged from Dec 2 (pause card in the Dec 2 thread, merge #66 and #67, Cratewise rename).

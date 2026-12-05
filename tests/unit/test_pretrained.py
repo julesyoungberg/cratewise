@@ -29,3 +29,28 @@ def test_a_model_returning_the_wrong_row_count_fails(monkeypatch):
 
     with pytest.raises(RuntimeError, match="rows for 2 clips"):
         pretrained.embed_files(["a", "b"], "ast", embedder=lambda clips: np.ones((1, 4)))
+
+
+def test_ast_falls_back_to_hand_features_without_torch(monkeypatch):
+    def missing():
+        raise pretrained.MissingDependency("no torch")
+
+    monkeypatch.setattr(pretrained, "require", missing)
+
+    assert pretrained.resolve("ast") == "hand"
+
+
+def test_ast_is_kept_when_torch_is_installed(monkeypatch):
+    monkeypatch.setattr(pretrained, "require", lambda: None)
+
+    assert pretrained.resolve("ast") == "ast"
+
+
+def test_an_unknown_feature_set_is_refused_even_without_torch(monkeypatch):
+    def missing():
+        raise pretrained.MissingDependency("no torch")
+
+    monkeypatch.setattr(pretrained, "require", missing)
+
+    with pytest.raises(ValueError, match="Unknown embedding"):
+        pretrained.resolve("clap")

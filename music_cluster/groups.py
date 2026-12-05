@@ -107,6 +107,7 @@ def sorter_config_for(collection: Dict, config: Config) -> SorterConfig:
     """Per-collection sorting settings over the profile's, over the global."""
     merged = config.section("sorting", profile_of(collection))
     merged.update(collection.get("settings", {}).get("sorting", {}) or {})
+    merged["feature_set"] = pretrained.resolve(merged.get("feature_set", "hand"))
     return SorterConfig.from_dict(merged)
 
 

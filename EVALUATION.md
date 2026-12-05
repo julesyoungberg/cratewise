@@ -157,10 +157,26 @@ when references are plentiful, apart from how the sorter uses them.
 
 A track's embedding is the mean of three windows from the middle of the file.
 The model needs `pip install torch transformers` (eval.yml pins the major
-versions), and it downloads its weights on first use. The app doesn't use
-it; this only measures whether it should. If embedding fails, the
+versions), and it downloads its weights on first use. Music sorts on it by
+default where it is installed (`sorting.feature_set`). If embedding fails, the
 hand-feature result is still reported and the embedding result is marked
 skipped or failed. These results are not gated.
+
+On one DJ's own crates (`--folders`, 599 tracks in 17 folders, 50 trials,
+December 2026), on the same tracks:
+
+| | Hand features | AST | Both |
+| --- | --- | --- | --- |
+| top1 | 0.389 | 0.486 | 0.493 |
+| top3 | 0.760 | 0.856 | 0.859 |
+| macro_f1 | 0.270 | 0.383 | 0.376 |
+| novelty_auroc | 0.512 | 0.531 | 0.530 |
+| ece | 0.063 | 0.118 | 0.124 |
+| Auto-filed precision / coverage | 0.341 / 0.017 | 0.550 / 0.041 | 0.588 / 0.035 |
+
+AST is more often right and more precise when it auto-files at the same
+`auto_accept_confidence`, but its confidence is less well calibrated (higher
+`ece`), and "belongs nowhere" is still at chance.
 
 | Name | Model | Licence |
 | --- | --- | --- |

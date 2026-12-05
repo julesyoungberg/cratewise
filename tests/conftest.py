@@ -37,6 +37,8 @@ def db(temp_dir) -> Database:
 def config(temp_dir) -> Config:
     config = Config(str(temp_dir / "config.yaml"))
     config.set(["database", "path"], str(temp_dir / "library.db"))
+    # Music defaults to AST where torch is installed; tests opt in with a stub.
+    config.set(["sorting", "feature_set"], "hand")
     return config
 
 

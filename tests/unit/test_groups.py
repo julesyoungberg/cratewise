@@ -439,7 +439,7 @@ class TestPretrainedFeatureSet:
         assert model["params"]["feature_set"] == "ast"
         assert sorter.embedding.input_dim == 16
 
-    def test_sample_collections_keep_the_hand_features(self, db, config):
+    def test_sample_collections_keep_the_hand_features(self, db, config, fake_ast):
         collection_id = db.create_collection("Kits", profile="sample")
         collection = self._with_ast(db, collection_id)
 

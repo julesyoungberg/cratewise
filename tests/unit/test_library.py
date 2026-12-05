@@ -278,6 +278,7 @@ class TestEmbedOnAnalyze:
         def missing(name):
             raise pretrained.MissingDependency("no torch")
 
+        monkeypatch.setattr(pretrained, "require", lambda: None)
         monkeypatch.setattr(pretrained, "check", missing)
         _, paths = audio_tree
         seen, _ = fake_extraction

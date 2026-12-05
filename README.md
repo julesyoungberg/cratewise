@@ -383,7 +383,14 @@ cratewise fit                               # embeds every reference track once,
 
 From then on `analyze` embeds each new track right after measuring it, and
 `sort` embeds any track that still has none. Music collections only; sample
-collections keep the hand features. The desktop app includes it. To stay on
+collections keep the hand features. The desktop app includes it.
+
+When AST first becomes available (a new install of the app, or after adding
+torch), the next `fit` or `sort` refits every music collection on it: it
+downloads the model and embeds every reference track once, with progress. A
+`config.yaml` that was saved before AST became the default (by `init`, `config
+--set` or the app's Settings) has `feature_set: hand` written in it and stays
+on the hand features until you switch. To stay on
 the hand features, run `cratewise config --set sorting.feature_set=hand` (or
 choose "Hand-made features" under Settings, Sorting), then fit again.
 

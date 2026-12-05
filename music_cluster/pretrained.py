@@ -120,7 +120,17 @@ def check(name: str) -> None:
 
 @functools.cache
 def _loaded(name: str) -> Embedder:
-    return load_model(spec(name))
+    try:
+        return load_model(spec(name))
+    except MissingDependency:
+        raise
+    except Exception as exc:
+        # Most often the first download of the weights, offline. AST is the
+        # default, so say how to get back to sorting without it.
+        raise MissingDependency(
+            f"Could not load the {name} model ({exc}). Check the network connection, or "
+            "sort on the hand features: cratewise config --set sorting.feature_set=hand"
+        ) from exc
 
 
 def load_model(model: ModelSpec) -> Embedder:

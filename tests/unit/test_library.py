@@ -243,6 +243,7 @@ class TestEmbedOnAnalyze:
         self, db, config, audio_tree, fake_extraction, fake_ast
     ):
         _, paths = audio_tree
+        config.set(["sorting", "feature_set"], "hand")
         library.analyze_files(db, config, paths, workers=1, embed=True)
         assert fake_ast == []  # hand features: no embedding
 

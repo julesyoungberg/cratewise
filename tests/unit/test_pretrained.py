@@ -54,3 +54,15 @@ def test_an_unknown_feature_set_is_refused_even_without_torch(monkeypatch):
 
     with pytest.raises(ValueError, match="Unknown embedding"):
         pretrained.resolve("clap")
+
+
+def test_a_model_that_cannot_load_says_how_to_sort_without_it(monkeypatch):
+    def offline(model):
+        raise OSError("couldn't connect to huggingface.co")
+
+    monkeypatch.setattr(pretrained, "require", lambda: None)
+    monkeypatch.setattr(pretrained, "load_model", offline)
+    pretrained._loaded.cache_clear()
+
+    with pytest.raises(pretrained.MissingDependency, match="feature_set=hand"):
+        pretrained.check("ast")

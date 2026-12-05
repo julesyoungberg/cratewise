@@ -21,6 +21,18 @@ LAYOUT = build_layout(20)
 FEATURE_DIM = LAYOUT.dim
 
 
+@pytest.fixture(autouse=True)
+def no_torch(monkeypatch):
+    """Run every test as if PyTorch were missing, as CI is: music then sorts on
+    the hand features despite the AST default. AST tests stub `require` back."""
+    from music_cluster import pretrained
+
+    def missing():
+        raise pretrained.MissingDependency("PyTorch is stubbed out in tests")
+
+    monkeypatch.setattr(pretrained, "require", missing)
+
+
 @pytest.fixture
 def temp_dir():
     path = Path(tempfile.mkdtemp())
@@ -37,8 +49,6 @@ def db(temp_dir) -> Database:
 def config(temp_dir) -> Config:
     config = Config(str(temp_dir / "config.yaml"))
     config.set(["database", "path"], str(temp_dir / "library.db"))
-    # Music defaults to AST where torch is installed; tests opt in with a stub.
-    config.set(["sorting", "feature_set"], "hand")
     return config
 
 

@@ -1,6 +1,6 @@
 # Daily project work
 
-budget_minutes: 45
+budget_minutes: 30
 
 Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 
@@ -312,3 +312,77 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. README led by the CLI with real names from Jules's library (needs the Mac).
 - Budget: last 3 runs used about 10, 10 and 15 of 60, all under half, so budget_minutes drops from 60 to 45.
 - Questions for Jules: rename the app, desktop shell and README prose to Cratewise? Still open: deleting the merged branches (script in project files).
+
+### 2026-11-30
+
+- Minutes: ~5 of 45 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues or PRs. No TODOs in source; docs/cli.md covers every CLI command.
+- Nothing shipped: every open item needs the Mac or Jules.
+- Next (all need the Mac or Jules):
+  1. Try AST on Jules's own crates (Mac via Remote Control): the eval number is FMA only.
+  2. Try the AST desktop build on Jules's Mac (size, startup time, Settings switch, no temp folders left behind).
+  3. README led by the CLI with real names from Jules's library (needs the Mac).
+- Budget: last 3 runs used about 10 and 15 of 60, and 5 of 45, all under half, so budget_minutes drops from 45 to 30 (the minimum).
+- Questions for Jules: rename the app, desktop shell and README prose to Cratewise? Still open: deleting the merged branches (script in project files). Landing page values in `site/site.json` (site_url, contact and newsletter form actions) are still TODO placeholders.
+
+### 2026-12-01
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues. PR #66 (Nov 30 log) is green and reviewed but unmerged; this entry is stacked on it.
+- Nothing shipped: every open item still needs the Mac or Jules. Fourth run in a row with nothing to do in the cloud.
+- Next (all need the Mac or Jules):
+  1. Try AST on Jules's own crates (Mac via Remote Control): the eval number is FMA only.
+  2. Try the AST desktop build on Jules's Mac (size, startup time, Settings switch, no temp folders left behind).
+  3. README led by the CLI with real names from Jules's library (needs the Mac).
+- Budget: already at the minimum of 30; stays 30.
+- Questions for Jules: rename the app, desktop shell and README prose to Cratewise? Pause this daily run until the Mac work is unblocked? Still open: deleting the merged branches (script in project files); landing page values in `site/site.json`.
+
+### 2026-12-02
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues. PRs #66 and #67 (Nov 30 and Dec 1 logs) are green but unmerged: a permission check blocks the merge from the cloud and the decision card for #66 is unanswered. This entry is stacked on #67's branch and pushed without a PR, so the log PRs don't pile up.
+- Nothing shipped: fifth run in a row with nothing to do in the cloud.
+- Next (all need the Mac or Jules): same three as Dec 1 (AST on Jules's crates, AST desktop build on the Mac, CLI-first README with real library names).
+- Budget: at the minimum of 30; stays 30.
+- Questions for Jules: pause this daily run until the Mac work is unblocked? Merge #66 and #67? Rename the app, desktop shell and README prose to Cratewise?
+
+### 2026-12-03
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues. PRs #66 and #67 still green and unmerged. The Mac is not serving Remote Control. This entry is stacked on the Dec 2 branch and pushed without a PR.
+- Nothing shipped: sixth run in a row with nothing to do in the cloud.
+- Next (all need the Mac or Jules): same three as Dec 1.
+- Budget: at the minimum of 30; stays 30.
+- Questions for Jules: unchanged from Dec 2 (pause card in the Dec 2 thread, merge #66 and #67, Cratewise rename).
+
+### 2026-12-04
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues. PRs #66 and #67 still green and unmerged; the pause card from Dec 2 is unanswered. This entry is stacked on the Dec 3 branch and pushed without a PR.
+- Nothing shipped: seventh run in a row with nothing to do in the cloud.
+- Next (all need the Mac or Jules): same three as Dec 1.
+- Budget: at the minimum of 30; stays 30.
+- Questions for Jules: unchanged from Dec 2.
+
+### 2026-12-05
+
+- Minutes: ~10 of 30 active. Subagents: 0.
+- State: main green on all five workflows (41e4214). No open issues. PRs #66 and #67 still green and unmerged. This entry is stacked on the Dec 4 branch and pushed without a PR.
+- The Mac was serving Remote Control again, so item 1 ran: `cratewise eval run --folders ~/Music/myMusic --embedding ast --limit 600` on main, temp app dir, 50 trials, 3m20s. 599 tracks in 17 folders (one .m4a failed to decode; ambient and downTempo too small to use).
+
+  | sorting-folders | hand features | AST | both |
+  | --- | --- | --- | --- |
+  | top1 | 0.389 | 0.486 | 0.493 |
+  | top3 | 0.760 | 0.856 | 0.859 |
+  | macro_f1 | 0.270 | 0.383 | 0.376 |
+  | novelty_auroc | 0.512 | 0.531 | 0.530 |
+  | ece | 0.063 | 0.118 | 0.124 |
+  | auto-file precision / coverage | 0.341 / 0.017 | 0.550 / 0.041 | 0.588 / 0.035 |
+
+  AST is about +10 points top-1 on Jules's crates too (FMA was +19). "Belongs nowhere" stays at chance. Calibration is worse with AST (ece about doubles), so its auto-accept thresholds would need their own tuning.
+- Next:
+  1. Decide with Jules whether AST should be the default feature set for music (it is opt-in now).
+  2. Try the AST desktop build on Jules's Mac (size, startup time, Settings switch, no temp folders left behind).
+  3. README led by the CLI with real names from Jules's library (needs the Mac).
+- Budget: at the minimum of 30; stays 30.
+- Questions for Jules: make AST the default for music collections? Plus the Dec 2 ones (pause card, merge #66 and #67, Cratewise rename).

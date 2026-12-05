@@ -21,6 +21,18 @@ LAYOUT = build_layout(20)
 FEATURE_DIM = LAYOUT.dim
 
 
+@pytest.fixture(autouse=True)
+def no_torch(monkeypatch):
+    """Run every test as if PyTorch were missing, as CI is: music then sorts on
+    the hand features despite the AST default. AST tests stub `require` back."""
+    from music_cluster import pretrained
+
+    def missing():
+        raise pretrained.MissingDependency("PyTorch is stubbed out in tests")
+
+    monkeypatch.setattr(pretrained, "require", missing)
+
+
 @pytest.fixture
 def temp_dir():
     path = Path(tempfile.mkdtemp())

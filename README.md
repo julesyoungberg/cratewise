@@ -339,7 +339,7 @@ sorting:
     harmony: 1.0
     dynamics: 1.0
   learn_on_commit: true
-  feature_set: hand             # or ast: see "Sorting with AST" below
+  feature_set: ast              # or hand: see "Sorting with AST" below
 
 organize:
   mode: playlist                # default filing mode
@@ -365,26 +365,34 @@ sorting:
 After changing anything under `sorting`, run `fit` again; after
 `feature_extraction`, re-analyse (`analyze --update`) and then fit.
 
-### Optional: sorting with AST
+### Sorting with AST
 
-AST (the Audio Spectrogram Transformer, a network trained on AudioSet) can
-describe each track in place of the 96 hand-made features. On FMA genres it
-sorts 65% of tracks into the right folder first, against 45% for the hand
-features (see [EVALUATION.md](EVALUATION.md)). It is off by default because it
-needs PyTorch and Hugging Face `transformers` (several hundred MB), downloads
-the model (about 350 MB) on first use, and takes a few seconds per track on
-a laptop CPU.
+AST (the Audio Spectrogram Transformer, a network trained on AudioSet)
+describes each music track in place of the 96 hand-made features. On FMA
+genres it sorts 65% of tracks into the right folder first, against 45% for the
+hand features, and on a real DJ's crates 49% against 39% (see
+[EVALUATION.md](EVALUATION.md)). It is the default for music, but it needs
+PyTorch and Hugging Face `transformers` (several hundred MB), so a plain
+install sorts on the hand features until you add them. It downloads the model
+(about 350 MB) on first use and takes a few seconds per track on a laptop CPU.
 
 ```bash
 pipx inject cratewise torch transformers   # or install with the extra: 'cratewise[ast] @ git+https://...'
-cratewise config --set sorting.feature_set=ast
 cratewise fit                               # embeds every reference track once, then stores it
 ```
 
 From then on `analyze` embeds each new track right after measuring it, and
 `sort` embeds any track that still has none. Music collections only; sample
-collections keep the hand features. The desktop app includes it: choose AST
-under Settings, Sorting, then fit again.
+collections keep the hand features. The desktop app includes it.
+
+When AST first becomes available (a new install of the app, or after adding
+torch), the next `fit` or `sort` refits every music collection on it: it
+downloads the model and embeds every reference track once, with progress. A
+`config.yaml` that was saved before AST became the default (by `init`, `config
+--set` or the app's Settings) has `feature_set: hand` written in it and stays
+on the hand features until you switch. To stay on
+the hand features, run `cratewise config --set sorting.feature_set=hand` (or
+choose "Hand-made features" under Settings, Sorting), then fit again.
 
 ### Optional: LLM naming
 

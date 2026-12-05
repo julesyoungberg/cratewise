@@ -85,6 +85,8 @@ def import_and_fit(
     config = Config(config_path)
     config.set(["database", "path"], db_path)
     config.set(["feature_extraction", "excerpt_seconds"], 0)
+    # The fixture library sorts on the hand features even where torch is installed.
+    config.set(["sorting", "feature_set"], "hand")
     config.save()
 
     db = Database(db_path)

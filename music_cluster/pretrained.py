@@ -2,9 +2,11 @@
 
 The sorter's 96 hand-made features cap genre sorting on FMA at about 45% top-1;
 the AST embedding below reaches 0.646 on the same simulated libraries
-(EVALUATION.md). It is optional: set `sorting.feature_set: ast` and install
-PyTorch and Hugging Face `transformers` (`pip install "cratewise[ast]"`). The
-model's weights (about 350 MB) download on first use.
+(EVALUATION.md). Music sorts on it by default (`sorting.feature_set: ast`)
+wherever PyTorch and Hugging Face `transformers` are installed
+(`pip install "cratewise[ast]"`, and the desktop app); without them it falls
+back to the hand features. The model's weights (about 350 MB) download on
+first use.
 
 Each track's embedding is the mean over three windows from a centred excerpt,
 so a long DJ track and a 30-second clip are both described by their middle
@@ -74,6 +76,28 @@ def require() -> None:
         ) from exc
 
 
+def resolve(feature_set: str) -> str:
+    """The feature set a sorter can use: a pretrained one only if it can load.
+
+    AST is the default for music, but a plain `pip install cratewise` has no
+    PyTorch, so it sorts on the hand features instead of failing.
+    """
+    if feature_set == "hand":
+        return feature_set
+    spec(feature_set)  # an unknown name is a typo, not a missing install
+    try:
+        require()
+    except MissingDependency as exc:
+        _warn_fallback(feature_set, str(exc))
+        return "hand"
+    return feature_set
+
+
+@functools.cache
+def _warn_fallback(feature_set: str, reason: str) -> None:
+    logger.warning("Sorting on the hand features instead of %s. %s", feature_set, reason)
+
+
 def _device() -> str:
     import torch
 
@@ -96,7 +120,17 @@ def check(name: str) -> None:
 
 @functools.cache
 def _loaded(name: str) -> Embedder:
-    return load_model(spec(name))
+    try:
+        return load_model(spec(name))
+    except MissingDependency:
+        raise
+    except Exception as exc:
+        # Most often the first download of the weights, offline. AST is the
+        # default, so say how to get back to sorting without it.
+        raise MissingDependency(
+            f"Could not load the {name} model ({exc}). Check the network connection, or "
+            "sort on the hand features: cratewise config --set sorting.feature_set=hand"
+        ) from exc
 
 
 def load_model(model: ModelSpec) -> Embedder:

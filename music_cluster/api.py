@@ -356,10 +356,16 @@ async def get_config():
 
 
 @app.get("/api/feature-set")
-async def get_feature_set():
-    """What music sorts on: the configured set, or the hand features if it can't load."""
+def get_feature_set():
+    """What music sorts on: the configured set, or the hand features if it can't load.
+
+    Plain `def` so the first PyTorch import runs in a worker thread, not the event loop.
+    """
     configured = Config().section("sorting", profiles.MUSIC).get("feature_set", "hand")
-    return {"configured": configured, "in_use": pretrained.resolve(configured)}
+    try:
+        return {"configured": configured, "in_use": pretrained.resolve(configured)}
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @app.put("/api/config")

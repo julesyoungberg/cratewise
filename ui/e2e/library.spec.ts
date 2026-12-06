@@ -201,6 +201,11 @@ test.describe('settings', () => {
       await expect(page.getByText('Settings saved')).toBeVisible();
       await page.reload();
       await expect(ast).toHaveAttribute('aria-pressed', 'true');
+      // CI has no PyTorch, so AST falls back; a dev machine with it shows no note.
+      const featureSet = await (await page.request.get(`${apiBase}/api/feature-set`)).json();
+      const note = page.getByText('so the sorter is using the hand-made features');
+      if (featureSet.in_use === featureSet.configured) await expect(note).toBeHidden();
+      else await expect(note).toBeVisible();
     } finally {
       // Later specs sort on the seeded library, which has no AST embeddings.
       await page.request.put(`${apiBase}/api/config`, {
@@ -245,17 +250,5 @@ test.describe('appearance', () => {
       'aria-pressed',
       'true'
     );
-  });
-});
-
-test.describe('settings', () => {
-  test('says when the sorter falls back to the hand-made features', async ({ page, request }) => {
-    const featureSet = await (await request.get(`${apiBase}/api/feature-set`)).json();
-    await page.goto('/settings');
-
-    const note = page.getByText('PyTorch is not installed');
-    // CI has no PyTorch, so AST falls back; a dev machine with it shows no note.
-    if (featureSet.in_use === featureSet.configured) await expect(note).toBeHidden();
-    else await expect(note).toBeVisible();
   });
 });

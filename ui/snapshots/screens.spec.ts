@@ -164,11 +164,16 @@ test.describe('browsing', () => {
 
     // Without PyTorch, choosing AST falls back to the hand-made features.
     await page.getByRole('button', { name: 'AST network' }).click();
-    await expect(page.getByText('PyTorch is not installed')).toBeVisible();
-    await shot('settings-ast-fallback', {
-      note: 'AST chosen but PyTorch missing',
-      viewportOnly: true
-    });
+    await expect(page.getByText('Settings saved')).toBeVisible();
+    const featureSet = await (await page.request.get(`${apiBase}/api/feature-set`)).json();
+    if (featureSet.in_use !== featureSet.configured) {
+      await expect(page.getByText('so the sorter is using the hand-made features')).toBeVisible();
+      await shot('settings-ast-fallback', {
+        note: 'AST chosen but PyTorch missing',
+        viewportOnly: true
+      });
+    }
+    // The seeded library sorts on the hand-made features (no AST embeddings).
     await page.getByRole('button', { name: 'Hand-made features' }).click();
   });
 

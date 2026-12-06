@@ -7,6 +7,7 @@
   import { applyTheme, storedTheme, type Theme } from '$lib/theme';
 
   let config = $state<Record<string, any> | null>(null);
+  let featureSet = $state<{ configured: string; in_use: string } | null>(null);
   let loading = $state(true);
   let error = $state('');
   let saving = $state(false);
@@ -16,7 +17,7 @@
     loading = true;
     error = '';
     try {
-      config = await api.getConfig();
+      [config, featureSet] = await Promise.all([api.getConfig(), api.getFeatureSet()]);
     } catch (err) {
       error = err instanceof ApiError ? err.message : String(err);
     } finally {
@@ -37,6 +38,7 @@
     saving = true;
     try {
       config = await api.updateConfig(values);
+      featureSet = await api.getFeatureSet();
       notifySuccess('Settings saved', 'Re-fit your collection for scoring changes to take effect.');
     } catch (err) {
       notifyError('Could not save', err instanceof ApiError ? err.message : String(err));
@@ -179,6 +181,12 @@
             45% for the hand-made features. It downloads a 350 MB model the first time and takes a
             few seconds per track. Music collections only; fit again after switching.
           </p>
+          {#if featureSet && featureSet.in_use !== featureSet.configured}
+            <p class="mt-1 text-xs text-amber-700 dark:text-amber-400" role="status">
+              PyTorch is not installed, so the sorter is using the hand-made features. Install it
+              with <code>pip install "cratewise[ast]"</code> to use the AST network.
+            </p>
+          {/if}
         </div>
 
         {#each sortingFields as field}

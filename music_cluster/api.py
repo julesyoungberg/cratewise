@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from pydantic import BaseModel, Field
 
 from . import discovery as discovery_mod
-from . import djexport, organizer, profiles, samples, serato, sorting, tagging
+from . import djexport, organizer, pretrained, profiles, samples, serato, sorting, tagging
 from . import groups as groups_mod
 from .config import Config
 from .database import Database
@@ -353,6 +353,13 @@ async def list_profiles():
 @app.get("/api/config")
 async def get_config():
     return Config().config
+
+
+@app.get("/api/feature-set")
+async def get_feature_set():
+    """What music sorts on: the configured set, or the hand features if it can't load."""
+    configured = Config().section("sorting", profiles.MUSIC).get("feature_set", "hand")
+    return {"configured": configured, "in_use": pretrained.resolve(configured)}
 
 
 @app.put("/api/config")

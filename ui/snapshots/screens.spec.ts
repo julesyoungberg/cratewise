@@ -161,6 +161,15 @@ test.describe('browsing', () => {
     await page.goto('/settings');
     await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
     await shot('settings', { note: 'Current configuration' });
+
+    // Without PyTorch, choosing AST falls back to the hand-made features.
+    await page.getByRole('button', { name: 'AST network' }).click();
+    await expect(page.getByText('PyTorch is not installed')).toBeVisible();
+    await shot('settings-ast-fallback', {
+      note: 'AST chosen but PyTorch missing',
+      viewportOnly: true
+    });
+    await page.getByRole('button', { name: 'Hand-made features' }).click();
   });
 
   test('dark theme', async ({ page, shot }) => {

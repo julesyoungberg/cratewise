@@ -46,9 +46,10 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "scale_normalization": False,
         "temperature": 0.25,
         # Decision thresholds.
-        # 0.7 on simulated FMA libraries: 58% precise at 7.7% coverage, against
-        # 55% at 16% for 0.6. The sharper sorter is confident more often, so the
-        # bar moves up with it until "matches nothing" detection works.
+        # 0.7 was chosen on the hand features (simulated FMA libraries: 58%
+        # precise at 7.7% coverage, 55% at 16% for 0.6). On AST it files more
+        # and more precisely (FMA 80% at 34%, one DJ's crates 55% at 4%), so it
+        # stays; EVALUATION.md "Auto-filing on AST" has the stricter options.
         "auto_accept_confidence": 0.7,
         "min_margin": 0.08,
         "novelty_factor": 3.0,

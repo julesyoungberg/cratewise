@@ -193,7 +193,7 @@ same thresholds on both datasets measured:
 
 | At confidence 0.7, margin 0.08 | Hand features | AST |
 | --- | --- | --- |
-| FMA small, 2,500 tracks (Actions run 42617669952) | 0.676 / 0.054 | 0.802 / 0.336 |
+| FMA small, 2,500 tracks (the run in PR #31, Actions run 42617669952) | 0.676 / 0.054 | 0.802 / 0.336 |
 | One DJ's crates, 599 tracks (table above) | 0.341 / 0.017 | 0.550 / 0.041 |
 
 Each cell is auto-file precision / coverage, counting a "belongs nowhere"
@@ -202,8 +202,11 @@ hand), so its confidence is well calibrated there; the crates' 0.118 is the
 one sign it is not. Stricter settings from the FMA sweep, for a user who
 wants fewer wrong guesses:
 
-- confidence 0.9, any margin: 0.920 precise at 0.061 coverage.
-- confidence 0.95, any margin: 0.951 precise at 0.017 coverage.
+- `auto_accept_confidence` 0.9, `min_margin` 0: 0.920 precise at 0.061 coverage.
+- `auto_accept_confidence` 0.95, `min_margin` 0: 0.951 precise at 0.017 coverage.
+
+These are FMA only; with the crates' higher `ece`, expect lower precision on
+a real library.
 
 The cost of AST's higher coverage: with "belongs nowhere" at chance, a
 nowhere track gets auto-filed 14.8% of the time on FMA (5.3% on the hand

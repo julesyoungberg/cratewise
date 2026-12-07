@@ -47,9 +47,10 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "temperature": 0.25,
         # Decision thresholds.
         # 0.7 was chosen on the hand features (simulated FMA libraries: 58%
-        # precise at 7.7% coverage, 55% at 16% for 0.6). On AST it files more
-        # and more precisely (FMA 80% at 34%, one DJ's crates 55% at 4%), so it
-        # stays; EVALUATION.md "Auto-filing on AST" has the stricter options.
+        # precise at 7.7% coverage, 55% at 16% for 0.6). It stays for AST,
+        # which files more tracks and more of them correctly at 0.7 (same
+        # tracks, hand vs AST: FMA 68% at 5% vs 80% at 34%, one DJ's crates
+        # 34% at 2% vs 55% at 4%). EVALUATION.md "Auto-filing on AST".
         "auto_accept_confidence": 0.7,
         "min_margin": 0.08,
         "novelty_factor": 3.0,

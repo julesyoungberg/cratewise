@@ -9,8 +9,8 @@ The package is `cratewise` on [PyPI](https://pypi.org). Once it is there,
 anyone with Python 3.10 to 3.12 and FFmpeg can install it:
 
 ```bash
-pipx install cratewise     # its own environment, `cratewise` on the PATH
-pip install cratewise      # into the current environment
+pipx install --python python3.12 cratewise   # its own environment, `cratewise` on the PATH
+pip install cratewise                         # into the current environment
 ```
 
 [pipx](https://pipx.pypa.io) is the recommended route: it keeps the tool's
@@ -29,6 +29,13 @@ PyPI trusted publishing lets the workflow upload without a stored token.
 3. In the GitHub repository, Settings › Environments › New environment, named
    `pypi`. Optionally add yourself as a required reviewer, so every upload
    waits for a click.
+
+If the repository is renamed, change the repository name in the PyPI publisher
+too: PyPI matches it exactly and refuses the upload otherwise.
+
+After the first upload, change the install command in `README.md` from the
+GitHub URL to `pipx install --python python3.12 cratewise`, and drop the GitHub
+fallback from `skills/cratewise/SKILL.md`.
 
 ### Each release
 

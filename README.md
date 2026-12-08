@@ -409,6 +409,14 @@ cratewise discover ~/Music/Unsorted --llm
 
 Without it, names come from genre tags, tempo and measured character.
 
+## With an AI agent
+
+[skills/cratewise/SKILL.md](skills/cratewise/SKILL.md) is an agent skill that
+teaches a coding agent (Claude Code or any agent that reads `SKILL.md` files)
+to install cratewise and run a sort for you: it shows the plan from a dry run,
+files only after you say yes, and tells you how to undo. For Claude Code, copy
+the `skills/cratewise` folder into `~/.claude/skills/`.
+
 ## Desktop app
 
 The same steps with audio previews and waveforms, for when you need to hear a
@@ -448,6 +456,7 @@ eval/            committed eval baselines; see EVALUATION.md
 docs/            the command-line reference and the app tutorial
 scripts/         build, screenshot and landing-page scripts
 site/            the landing page
+skills/          an agent skill for driving the command line
 ```
 
 ## Development

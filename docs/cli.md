@@ -890,9 +890,10 @@ cratewise eval compare eval-report.json eval/baselines/synthetic.json --toleranc
 | `CRATEWISE_DB` | Use this database file instead of `database.path`. Useful for keeping a separate library per setup. |
 | `CRATEWISE_CONFIG` | Use this config file instead of `~/.cratewise/config.yaml`. |
 | `CRATEWISE_CACHE` | Keep waveforms here instead of `cache/` beside the database. |
+| `CRATEWISE_EVAL_DATA` | Where `eval` keeps datasets, instead of `~/.cratewise-eval/data`. |
+| `ANTHROPIC_API_KEY` | Needed for LLM naming in discovery (with `pip install anthropic`). |
 
 The old `MUSIC_CLUSTER_DB`, `MUSIC_CLUSTER_CONFIG`, `MUSIC_CLUSTER_CACHE` and
 `MUSIC_CLUSTER_EVAL_DATA` names still work when the `CRATEWISE_` one is not
 set. A library made before the rename stays in `~/.music-cluster/` until
-`~/.cratewise/` exists (see [INSTALL.md](../INSTALL.md#install)).
-| `ANTHROPIC_API_KEY` | Needed for LLM naming in discovery (with `pip install anthropic`). |
+`~/.cratewise/` holds a config or database (see [INSTALL.md](../INSTALL.md#install)).

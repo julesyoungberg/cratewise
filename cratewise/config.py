@@ -11,16 +11,17 @@ from . import profiles
 
 DATA_DIR = "~/.cratewise"
 # Where libraries made before the rename to Cratewise live. It stays in use until
-# ~/.cratewise exists, so the database, its backups and undo history keep working;
-# nothing is moved or deleted.
+# ~/.cratewise holds a config or database, so the database, its backups and undo
+# history keep working; nothing is moved or deleted. An empty ~/.cratewise does not
+# count, so a stray or half-done mkdir can't hide the old library.
 OLD_DATA_DIR = "~/.music-cluster"
 
 
 def data_dir() -> str:
     """The folder for the database, config and playlists, as a ``~`` path."""
-    if not os.path.exists(os.path.expanduser(DATA_DIR)) and os.path.exists(
-        os.path.expanduser(OLD_DATA_DIR)
-    ):
+    new = os.path.expanduser(DATA_DIR)
+    in_use = any(os.path.exists(os.path.join(new, name)) for name in ("config.yaml", "library.db"))
+    if not in_use and os.path.isdir(os.path.expanduser(OLD_DATA_DIR)):
         return OLD_DATA_DIR
     return DATA_DIR
 
@@ -32,7 +33,7 @@ def env(name: str) -> Optional[str]:
 
 DEFAULT_CONFIG: Dict[str, Any] = {
     "database": {
-        "path": f"{data_dir()}/library.db",
+        "path": None,  # <data folder>/library.db, set per Config
     },
     "feature_extraction": {
         "sample_rate": 44100,
@@ -97,7 +98,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         # playlist | copy | move | symlink
         "mode": "playlist",
         "playlist_format": "m3u8",
-        "playlist_dir": f"{data_dir()}/playlists",
+        "playlist_dir": None,  # <data folder>/playlists, set per Config
         "relative_paths": False,
         "on_conflict": "skip",  # skip | rename | overwrite
         "dry_run_first": True,
@@ -125,14 +126,18 @@ class Config:
     """Layered configuration: defaults overridden by a user YAML file."""
 
     def __init__(self, config_path: Optional[str] = None):
+        # Decided once, so the config, database and playlists never land in different folders.
+        self.data_dir = data_dir()
         if config_path is None:
-            config_path = env("CONFIG") or os.path.expanduser(f"{data_dir()}/config.yaml")
+            config_path = env("CONFIG") or os.path.expanduser(f"{self.data_dir}/config.yaml")
 
         self.config_path = config_path
         self.config = self._load_config()
 
     def _load_config(self) -> Dict[str, Any]:
         defaults = copy.deepcopy(DEFAULT_CONFIG)
+        defaults["database"]["path"] = f"{self.data_dir}/library.db"
+        defaults["organize"]["playlist_dir"] = f"{self.data_dir}/playlists"
         if not os.path.exists(self.config_path):
             return defaults
         try:
@@ -202,7 +207,7 @@ class Config:
         return resolved
 
     def get_db_path(self) -> str:
-        path = env("DB") or self.get("database", "path", default=f"{data_dir()}/library.db")
+        path = env("DB") or self.get("database", "path", default=f"{self.data_dir}/library.db")
         return os.path.expanduser(path)
 
     def get_cache_dir(self) -> str:

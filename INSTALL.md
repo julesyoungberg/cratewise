@@ -56,12 +56,18 @@ Both locations can be changed in the config, or overridden per run with the
 keeping a separate database per DJ setup.
 
 A library made before the rename to Cratewise lives in `~/.music-cluster/`.
-Cratewise keeps using that folder (database, backups and undo history) as long
-as `~/.cratewise/` does not exist, and still reads the old `MUSIC_CLUSTER_DB`,
-`MUSIC_CLUSTER_CONFIG` and `MUSIC_CLUSTER_CACHE` variables. To move to the new
-folder, rename `~/.music-cluster` to `~/.cratewise` and change any
-`~/.music-cluster` paths in `config.yaml` (`database.path`,
-`organize.playlist_dir`).
+Cratewise keeps using that folder (database, backups and undo history) until
+`~/.cratewise/` holds a `config.yaml` or `library.db`, and still reads the old
+`MUSIC_CLUSTER_DB`, `MUSIC_CLUSTER_CONFIG` and `MUSIC_CLUSTER_CACHE` variables.
+There is no need to move it. To move it anyway:
+
+```bash
+mv ~/.music-cluster ~/.cratewise
+ln -s ~/.cratewise ~/.music-cluster   # undo history and backups record the old paths
+```
+
+and change any `~/.music-cluster` paths in `~/.cratewise/config.yaml`
+(`database.path`, `organize.playlist_dir`) to `~/.cratewise`.
 
 ## Desktop UI
 

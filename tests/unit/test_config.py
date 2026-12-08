@@ -5,7 +5,7 @@ import os
 import pytest
 import yaml
 
-from cratewise.config import DEFAULT_CONFIG, Config, data_dir
+from cratewise.config import DEFAULT_CONFIG, Config
 
 
 class TestDefaults:
@@ -157,23 +157,45 @@ class TestPaths:
 
 
 class TestDataDir:
-    def test_a_new_install_uses_the_cratewise_folder(self, temp_dir, monkeypatch):
+    @pytest.fixture
+    def home(self, temp_dir, monkeypatch):
         monkeypatch.setenv("HOME", str(temp_dir))
+        for name in ("DB", "CONFIG", "CACHE"):
+            monkeypatch.delenv(f"CRATEWISE_{name}", raising=False)
+            monkeypatch.delenv(f"MUSIC_CLUSTER_{name}", raising=False)
+        return temp_dir
 
-        assert data_dir() == "~/.cratewise"
+    @staticmethod
+    def folders(config):
+        return {
+            os.path.dirname(config.config_path),
+            os.path.dirname(config.get_db_path()),
+            os.path.dirname(os.path.expanduser(config.get("organize", "playlist_dir"))),
+        }
 
-    def test_a_library_from_before_the_rename_stays_where_it_is(self, temp_dir, monkeypatch):
-        monkeypatch.setenv("HOME", str(temp_dir))
-        (temp_dir / ".music-cluster").mkdir()
+    def test_a_new_install_uses_the_cratewise_folder(self, home):
+        assert self.folders(Config()) == {str(home / ".cratewise")}
 
-        assert data_dir() == "~/.music-cluster"
+    def test_a_library_from_before_the_rename_stays_where_it_is(self, home):
+        (home / ".music-cluster").mkdir()
+        (home / ".cratewise").mkdir()  # empty: a stray mkdir must not hide the library
 
-    def test_the_cratewise_folder_wins_once_it_exists(self, temp_dir, monkeypatch):
-        monkeypatch.setenv("HOME", str(temp_dir))
-        (temp_dir / ".music-cluster").mkdir()
-        (temp_dir / ".cratewise").mkdir()
+        assert self.folders(Config()) == {str(home / ".music-cluster")}
 
-        assert data_dir() == "~/.cratewise"
+    def test_the_cratewise_folder_wins_once_it_holds_a_config(self, home):
+        (home / ".music-cluster").mkdir()
+        (home / ".cratewise").mkdir()
+        (home / ".cratewise" / "config.yaml").write_text("{}")
+
+        assert self.folders(Config()) == {str(home / ".cratewise")}
+
+    def test_one_config_keeps_its_folder_when_the_new_one_appears(self, home):
+        (home / ".music-cluster").mkdir()
+        config = Config()
+        (home / ".cratewise").mkdir()
+        (home / ".cratewise" / "library.db").write_bytes(b"")
+
+        assert self.folders(config) == {str(home / ".music-cluster")}
 
 
 class TestExtractorConfig:

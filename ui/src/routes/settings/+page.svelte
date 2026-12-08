@@ -129,7 +129,7 @@
   }
 </script>
 
-<svelte:head><title>Settings · music-cluster</title></svelte:head>
+<svelte:head><title>Settings · Cratewise</title></svelte:head>
 
 <div class="space-y-8">
   <div>

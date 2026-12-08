@@ -1,6 +1,6 @@
 # Tutorial: sort your first batch of new music
 
-This walks you through music-cluster from installing it to filing a folder of
+This walks you through Cratewise from installing it to filing a folder of
 new tracks into the crates you already keep, and putting everything back if
 you change your mind about where files went. Each step shows the desktop app and the equivalent
 command, so you can follow along with either.

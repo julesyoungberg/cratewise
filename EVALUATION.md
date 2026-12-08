@@ -1,6 +1,6 @@
 # Evaluation
 
-How well does music-cluster actually sort, tag and measure? `cratewise eval`
+How well does Cratewise actually sort, tag and measure? `cratewise eval`
 answers with numbers instead of a listening session, so a change can be judged
 by what it moves.
 

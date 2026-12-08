@@ -176,7 +176,7 @@ jobs:
       - name: Upload the installers
         uses: actions/upload-artifact@v4
         with:
-          name: music-cluster-${{ matrix.name }}
+          name: cratewise-${{ matrix.name }}
           path: artifacts/*
           if-no-files-found: error
           retention-days: 30
@@ -199,7 +199,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            --title "music-cluster ${GITHUB_REF_NAME}" \
+            --title "Cratewise ${GITHUB_REF_NAME}" \
             --generate-notes \
             --draft \
             artifacts/*

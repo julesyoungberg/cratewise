@@ -185,7 +185,7 @@
   }
 </script>
 
-<svelte:head><title>Library · music-cluster</title></svelte:head>
+<svelte:head><title>Library · Cratewise</title></svelte:head>
 
 <div class="space-y-5">
   <div class="flex flex-wrap items-start justify-between gap-4">

@@ -245,7 +245,7 @@
   }
 </script>
 
-<svelte:head><title>Groups · music-cluster</title></svelte:head>
+<svelte:head><title>Groups · Cratewise</title></svelte:head>
 
 <div class="space-y-6">
   <div class="flex flex-wrap items-start justify-between gap-4">

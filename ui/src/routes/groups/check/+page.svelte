@@ -44,7 +44,7 @@
   }
 </script>
 
-<svelte:head><title>Overlap report · music-cluster</title></svelte:head>
+<svelte:head><title>Overlap report · Cratewise</title></svelte:head>
 
 <a
   href="/groups"

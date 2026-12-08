@@ -21,7 +21,7 @@
   <div class="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4">
     <a href="/" class="flex shrink-0 items-center gap-2 font-semibold">
       <Disc3 class="h-5 w-5 text-primary" />
-      <span class="hidden font-display uppercase tracking-widest sm:inline">music-cluster</span>
+      <span class="hidden font-display uppercase tracking-widest sm:inline">Cratewise</span>
     </a>
 
     <nav class="flex flex-1 items-center gap-1 overflow-x-auto">

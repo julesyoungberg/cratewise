@@ -2,7 +2,7 @@
 
 ## Overview
 
-music-cluster supports **mixed format libraries** and can analyze collections with different audio file types together. All feature extraction is format-agnostic - the tool converts everything to a common representation for analysis.
+Cratewise supports **mixed format libraries** and can analyze collections with different audio file types together. All feature extraction is format-agnostic - the tool converts everything to a common representation for analysis.
 
 ## Supported Formats
 

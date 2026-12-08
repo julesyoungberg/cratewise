@@ -65,7 +65,7 @@
   }
 </script>
 
-<svelte:head><title>Overview · music-cluster</title></svelte:head>
+<svelte:head><title>Overview · Cratewise</title></svelte:head>
 
 {#if loading}
   <LoadingState message="Loading library..." />

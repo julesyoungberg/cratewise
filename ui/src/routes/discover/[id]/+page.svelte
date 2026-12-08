@@ -106,7 +106,7 @@
   }
 </script>
 
-<svelte:head><title>{run?.name ?? 'Candidates'} · music-cluster</title></svelte:head>
+<svelte:head><title>{run?.name ?? 'Candidates'} · Cratewise</title></svelte:head>
 
 <a
   href="/discover"

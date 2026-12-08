@@ -1,6 +1,6 @@
-# music-cluster UI
+# Cratewise UI
 
-Desktop front end for [music-cluster](../README.md), built with SvelteKit,
+Desktop front end for [Cratewise](../README.md), built with SvelteKit,
 Tailwind and Tauri. It is a single-page client that talks to the local API — no
 server rendering, since everything it reads (the library, the filesystem) only
 exists on the user's machine.

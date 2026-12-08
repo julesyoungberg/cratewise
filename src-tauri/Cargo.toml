@@ -1,7 +1,7 @@
 [package]
 name = "music-cluster"
 version = "2.0.0"
-description = "Music Cluster Desktop Application"
+description = "Cratewise desktop application"
 authors = ["Light Lands"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/julesyoungberg/music-cluster"

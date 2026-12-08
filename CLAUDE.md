@@ -1,4 +1,4 @@
-# music-cluster
+# Cratewise
 
 Sorts new music (and samples) into groups the user already keeps. The user
 defines the groups; the tool scores, the user confirms, then it files. It never

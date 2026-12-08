@@ -34,7 +34,7 @@ from .utils import find_audio_files
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="Music Cluster API", version="2.0.0")
+app = FastAPI(title="Cratewise API", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -283,7 +283,7 @@ class ConfigUpdate(BaseModel):
 @app.get("/")
 async def root():
     return {
-        "name": "Music Cluster API",
+        "name": "Cratewise API",
         "version": "2.0.0",
         "workflow": "directed sorting into the groups you already keep",
     }

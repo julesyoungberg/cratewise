@@ -1,4 +1,4 @@
-# music-cluster
+# Cratewise
 
 [![Lint](https://github.com/julesyoungberg/music-cluster/actions/workflows/lint.yml/badge.svg)](https://github.com/julesyoungberg/music-cluster/actions/workflows/lint.yml)
 [![Unit tests](https://github.com/julesyoungberg/music-cluster/actions/workflows/test-unit.yml/badge.svg)](https://github.com/julesyoungberg/music-cluster/actions/workflows/test-unit.yml)
@@ -8,7 +8,7 @@
 Sort new music, and samples, into the folders you already keep.
 
 You buy fifteen tracks and have to decide which crate each one goes in.
-music-cluster learns what your existing folders sound like and, for every new
+Cratewise learns what your existing folders sound like and, for every new
 track, says where it thinks it belongs and how sure it is. You decide, and it
 files the result.
 

@@ -50,13 +50,13 @@ Playlist = Tuple[str, List[Dict[str, Any]]]
 
 
 class ExportConflict(FileExistsError):
-    """The export would replace files music-cluster did not write."""
+    """The export would replace files Cratewise did not write."""
 
     def __init__(self, paths: Sequence[str]):
         self.paths = list(paths)
         listed = ", ".join(self.paths[:5]) + (" ..." if len(self.paths) > 5 else "")
         super().__init__(
-            f"Not replacing {len(self.paths)} file(s) that music-cluster did not write: "
+            f"Not replacing {len(self.paths)} file(s) that Cratewise did not write: "
             f"{listed}. Choose another folder, or move those files first."
         )
 
@@ -206,7 +206,7 @@ def short_key(key: Optional[str]) -> Optional[str]:
 def build_rekordbox_xml(playlists: Sequence[Playlist], folder_name: str) -> ET.ElementTree:
     """A rekordbox.xml with every playlist inside one folder named ``folder_name``."""
     root = ET.Element("DJ_PLAYLISTS", Version="1.0.0")
-    ET.SubElement(root, "PRODUCT", Name="music-cluster", Version=__version__, Company="")
+    ET.SubElement(root, "PRODUCT", Name="Cratewise", Version=__version__, Company="")
 
     tracks = unique_tracks(playlists)
     collection = ET.SubElement(root, "COLLECTION", Entries=str(len(tracks)))

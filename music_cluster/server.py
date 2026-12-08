@@ -18,7 +18,7 @@ DEFAULT_HOST = "127.0.0.1"
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the music-cluster API server")
+    parser = argparse.ArgumentParser(description="Run the Cratewise API server")
     parser.add_argument("--host", default=DEFAULT_HOST, help="Interface to bind")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="Port to bind")
     parser.add_argument("--reload", action="store_true", help="Reload on source changes")
@@ -46,7 +46,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # Announce the address on stdout before serving: the desktop shell reads
     # this line to learn which port it ended up on.
-    print(f"music-cluster api listening on http://{args.host}:{args.port}", flush=True)
+    print(f"Cratewise API listening on http://{args.host}:{args.port}", flush=True)
 
     uvicorn.run(app, host=args.host, port=args.port, log_level=args.log_level)
     return 0

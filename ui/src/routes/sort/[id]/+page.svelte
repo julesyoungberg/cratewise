@@ -214,7 +214,7 @@
   }
 </script>
 
-<svelte:head><title>{session?.name ?? 'Review'} · music-cluster</title></svelte:head>
+<svelte:head><title>{session?.name ?? 'Review'} · Cratewise</title></svelte:head>
 <svelte:window on:keydown={onKeydown} />
 
 <a

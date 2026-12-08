@@ -183,7 +183,7 @@
   }
 </script>
 
-<svelte:head><title>{group?.name ?? 'Group'} · music-cluster</title></svelte:head>
+<svelte:head><title>{group?.name ?? 'Group'} · Cratewise</title></svelte:head>
 
 <a
   href="/groups"

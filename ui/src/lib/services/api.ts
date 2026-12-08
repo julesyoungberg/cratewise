@@ -61,7 +61,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch (error) {
     // A cancelled request is not a failure to report — the caller moved on.
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
-    throw new ApiError('Cannot reach the music-cluster API. Is it running on port 8000?', 0);
+    throw new ApiError('Cannot reach the Cratewise API. Is it running on port 8000?', 0);
   }
 
   if (response.status === 204) return undefined as T;

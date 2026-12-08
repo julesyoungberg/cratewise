@@ -69,7 +69,7 @@ fn main() {
             // Discovering it afterwards would leave the first request racing
             // the injection.
             WindowBuilder::new(app, "main", WindowUrl::App("index.html".into()))
-                .title("Music Cluster")
+                .title("Cratewise")
                 .inner_size(1200.0, 800.0)
                 .min_inner_size(800.0, 600.0)
                 .resizable(true)
@@ -79,7 +79,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building the music-cluster application")
+        .expect("error while building the Cratewise application")
         .run(|app, event| {
             if let RunEvent::ExitRequested { .. } | RunEvent::Exit = event {
                 shutdown(app);

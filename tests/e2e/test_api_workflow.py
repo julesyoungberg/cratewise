@@ -63,7 +63,7 @@ def fitted(client, collection, music):
 class TestInfo:
     def test_root_identifies_the_api(self, client):
         body = client.get("/").json()
-        assert "Music Cluster" in body["name"] or "music" in str(body).lower()
+        assert body["name"] == "Cratewise API"
 
     def test_info_reports_an_empty_library_before_anything_is_imported(self, client):
         body = client.get("/api/info").json()

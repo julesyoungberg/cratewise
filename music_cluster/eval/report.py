@@ -133,7 +133,7 @@ def compare(
 def markdown(report: Dict[str, Any], comparison: Optional[List[Dict[str, Any]]] = None) -> str:
     meta = report.get("meta", {})
     lines = [
-        "# music-cluster evaluation",
+        "# Cratewise evaluation",
         "",
         f"{meta.get('created', '')} · version {meta.get('version', '?')} · commit {meta.get('commit') or '?'}",
         "",

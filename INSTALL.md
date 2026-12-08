@@ -3,7 +3,7 @@
 ## Download a build
 
 The quickest route, if you do not want to touch Python: grab the installer for
-your platform from the [releases page](https://github.com/julesyoungberg/music-cluster/releases).
+your platform from the [releases page](https://github.com/julesyoungberg/cratewise/releases).
 Each build bundles the analysis server, so nothing else needs installing except
 FFmpeg.
 
@@ -38,8 +38,8 @@ Check it with `ffmpeg -version`.
 ## Install
 
 ```bash
-git clone https://github.com/julesyoungberg/music-cluster.git
-cd music-cluster
+git clone https://github.com/julesyoungberg/cratewise.git
+cd cratewise
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate

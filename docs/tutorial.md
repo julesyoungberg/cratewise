@@ -60,7 +60,7 @@ You will need:
 ## 1. Install
 
 **The desktop app.** Download the installer for your platform from the
-[releases page](https://github.com/julesyoungberg/music-cluster/releases): a
+[releases page](https://github.com/julesyoungberg/cratewise/releases): a
 `.dmg` for macOS, `.msi` for Windows, `.AppImage` or `.deb` for Linux. It
 includes everything except FFmpeg. The builds are unsigned, so the first launch
 needs a right-click → **Open** on macOS, or **More info → Run anyway** on
@@ -70,8 +70,8 @@ Windows.
 Python 3.10–3.12 and Node.js 18+:
 
 ```bash
-git clone https://github.com/julesyoungberg/music-cluster.git
-cd music-cluster
+git clone https://github.com/julesyoungberg/cratewise.git
+cd cratewise
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -e .

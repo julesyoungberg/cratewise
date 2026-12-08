@@ -36,7 +36,7 @@ Needs Python 3.10 to 3.12 and FFmpeg (`brew install ffmpeg`,
 ```bash
 pipx install --python python3.12 cratewise
 # Not on PyPI yet? Install from GitHub:
-pipx install --python python3.12 git+https://github.com/julesyoungberg/music-cluster
+pipx install --python python3.12 git+https://github.com/julesyoungberg/cratewise
 cratewise --version
 ```
 
@@ -181,7 +181,7 @@ cratewise --help               # every command; `cratewise sort --help` for one
 ```
 
 The full command reference is
-[docs/cli.md](https://github.com/julesyoungberg/music-cluster/blob/main/docs/cli.md).
+[docs/cli.md](https://github.com/julesyoungberg/cratewise/blob/main/docs/cli.md).
 
 ## When something fails
 

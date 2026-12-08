@@ -23,7 +23,7 @@ PyPI trusted publishing lets the workflow upload without a stored token.
 1. Create a PyPI account and turn on two-factor authentication.
 2. On PyPI, go to Your projects › Publishing › Add a new pending publisher:
    - PyPI project name: `cratewise`
-   - Owner: `julesyoungberg`, repository: `music-cluster`
+   - Owner: `julesyoungberg`, repository: `cratewise`
    - Workflow name: `publish.yml`
    - Environment name: `pypi`
 3. In the GitHub repository, Settings › Environments › New environment, named

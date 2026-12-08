@@ -10,11 +10,11 @@ claim to measure.
 import numpy as np
 import pytest
 
-from music_cluster import groups as groups_mod
-from music_cluster import samples, sorting
-from music_cluster.extractor import FeatureExtractor
-from music_cluster.features import build_layout, describe_sample_vector
-from music_cluster.library import analyze_paths
+from cratewise import groups as groups_mod
+from cratewise import samples, sorting
+from cratewise.extractor import FeatureExtractor
+from cratewise.features import build_layout, describe_sample_vector
+from cratewise.library import analyze_paths
 
 
 soundfile = pytest.importorskip("soundfile")

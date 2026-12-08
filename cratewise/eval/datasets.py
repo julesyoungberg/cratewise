@@ -11,10 +11,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from ..config import env
 from ..utils import DEFAULT_AUDIO_EXTENSIONS, parse_extensions
 
 
-DEFAULT_DATA_DIR = "~/.music-cluster-eval/data"
+DEFAULT_DATA_DIR = "~/.cratewise-eval/data"
+# Where datasets were downloaded before the rename to Cratewise; used while the new
+# folder does not exist, so nothing has to be downloaded again.
+OLD_DATA_DIR = "~/.music-cluster-eval/data"
 
 
 @dataclass
@@ -26,9 +30,14 @@ class Item:
 
 
 def data_dir(path: Optional[str] = None) -> Path:
-    return Path(
-        os.path.expanduser(path or os.environ.get("MUSIC_CLUSTER_EVAL_DATA") or DEFAULT_DATA_DIR)
-    )
+    path = path or env("EVAL_DATA")
+    if not path:
+        path = DEFAULT_DATA_DIR
+        if not os.path.exists(os.path.expanduser(path)) and os.path.exists(
+            os.path.expanduser(OLD_DATA_DIR)
+        ):
+            path = OLD_DATA_DIR
+    return Path(os.path.expanduser(path))
 
 
 # ----------------------------------------------------------------------

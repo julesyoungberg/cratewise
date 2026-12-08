@@ -1,4 +1,4 @@
-"""SQLite persistence for music-cluster.
+"""SQLite persistence for Cratewise.
 
 The schema is built around *directed* sorting: a collection holds the groups a
 DJ already sorts into, each group holds reference tracks, and a sort session
@@ -100,7 +100,7 @@ class Database:
                     FOREIGN KEY (track_id) REFERENCES tracks(id) ON DELETE CASCADE
                 );
 
-                -- A pretrained model's description of a track (music_cluster/pretrained.py),
+                -- A pretrained model's description of a track (cratewise/pretrained.py),
                 -- one row per (track, model). Kept apart from features: it is not
                 -- the extractor's output and is only computed when a collection
                 -- sorts with it.
@@ -740,7 +740,7 @@ class Database:
     def save_tags(self, track_id: int, tags: Dict[str, Any]) -> None:
         """Store a track's tags, replacing any it had.
 
-        ``tags`` is :meth:`music_cluster.tagging.TrackTags.to_dict` output.
+        ``tags`` is :meth:`cratewise.tagging.TrackTags.to_dict` output.
         """
         moods = [str(mood) for mood in tags.get("moods") or []]
         with self.connection() as conn:

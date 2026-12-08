@@ -9,7 +9,7 @@ from typing import Iterator, Tuple
 
 import click
 
-from music_cluster.cli import cli
+from cratewise.cli import cli
 
 
 CLI_DOC = Path(__file__).resolve().parents[2] / "docs" / "cli.md"

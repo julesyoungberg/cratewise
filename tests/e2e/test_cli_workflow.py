@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from music_cluster.cli import DEFAULT_COLLECTION
+from cratewise.cli import DEFAULT_COLLECTION
 from tests.e2e.conftest import genre_folder, new_music, run_cli
 
 
@@ -29,7 +29,7 @@ def imported(cli_runner, music, workspace):
 
 class TestInit:
     def test_version_names_the_command(self, cli_runner):
-        from music_cluster import __version__
+        from cratewise import __version__
 
         result = run_cli(cli_runner, "--version")
 
@@ -93,8 +93,8 @@ class TestFoldersIAlreadyHave:
 
     def test_the_synthetic_folders_are_distinguishable(self, cli_runner, imported, workspace):
         """The three tone families must be separable, or the rest proves nothing."""
-        from music_cluster.config import Config
-        from music_cluster.database import Database
+        from cratewise.config import Config
+        from cratewise.database import Database
 
         db = Database(Config().get_db_path())
         collection = db.get_collection(name="Crates")

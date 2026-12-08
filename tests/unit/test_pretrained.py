@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from music_cluster import pretrained
+from cratewise import pretrained
 
 
 def test_each_file_pools_only_its_own_windows(monkeypatch):

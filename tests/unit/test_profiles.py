@@ -7,9 +7,9 @@ vector of one kind meets code expecting the other.
 
 import pytest
 
-from music_cluster import profiles
-from music_cluster.config import Config
-from music_cluster.features import DEFAULT_DIMS, build_layout, layout_for_dim
+from cratewise import profiles
+from cratewise.config import Config
+from cratewise.features import DEFAULT_DIMS, build_layout, layout_for_dim
 
 
 def test_known_profiles():

@@ -16,6 +16,7 @@ be fair across wildly different group sizes and spreads:
   what decides whether a track is auto-filed or sent to the human queue.
 """
 
+import io
 import pickle
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -51,7 +52,7 @@ class SorterConfig:
     novelty_factor: float = 3.0
     feature_weights: Dict[str, float] = field(default_factory=dict)
     # What describes a track: "hand" (the extractor's features) or a
-    # pretrained model named in music_cluster/pretrained.py.
+    # pretrained model named in cratewise/pretrained.py.
     feature_set: str = "hand"
 
     @classmethod
@@ -487,7 +488,7 @@ class GroupSorter:
 
     @classmethod
     def loads(cls, payload: bytes) -> "GroupSorter":
-        data = pickle.loads(payload)
+        data = _Unpickler(io.BytesIO(payload)).load()
         if data.get("format") != MODEL_FORMAT:
             raise ValueError("Stored sorter was written by an incompatible version; refit it")
 
@@ -505,3 +506,12 @@ def _robust_scale(vectors: np.ndarray) -> float:
     distances = np.linalg.norm(vectors - vectors.mean(axis=0), axis=1)
     scale = float(np.median(distances))
     return scale if np.isfinite(scale) and scale > 1e-9 else 1.0
+
+
+class _Unpickler(pickle.Unpickler):
+    """Loads sorters fitted before the package was renamed from music_cluster."""
+
+    def find_class(self, module: str, name: str) -> Any:
+        if module == "music_cluster" or module.startswith("music_cluster."):
+            module = "cratewise" + module[len("music_cluster") :]
+        return super().find_class(module, name)

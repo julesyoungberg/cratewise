@@ -5,12 +5,12 @@ from setuptools import find_packages, setup
 
 REPO = "https://github.com/julesyoungberg/music-cluster"
 
-# The version is set once, in music_cluster/__init__.py. It is read as text
+# The version is set once, in cratewise/__init__.py. It is read as text
 # because importing the package here would need its dependencies installed.
-with open("music_cluster/__init__.py", encoding="utf-8") as fh:
+with open("cratewise/__init__.py", encoding="utf-8") as fh:
     match = re.search(r'^__version__ = "([^"]+)"', fh.read(), re.MULTILINE)
     if not match:
-        raise RuntimeError("music_cluster/__init__.py does not set __version__")
+        raise RuntimeError("cratewise/__init__.py does not set __version__")
     VERSION = match.group(1)
 
 with open("README.md", encoding="utf-8") as fh:
@@ -75,9 +75,9 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "cratewise=music_cluster.cli:main",
+            "cratewise=cratewise.cli:main",
             # A second name for the same command, for scripts written against it.
-            "music-cluster=music_cluster.cli:main",
+            "music-cluster=cratewise.cli:main",
         ]
     },
 )

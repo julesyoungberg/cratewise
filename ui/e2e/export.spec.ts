@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const workspace = process.env.MUSIC_CLUSTER_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
+const workspace = process.env.CRATEWISE_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
 const exportDir = path.join(workspace, 'dj-export');
 
 test('exports every group to a Rekordbox XML file', async ({ page }) => {

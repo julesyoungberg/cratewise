@@ -5,7 +5,7 @@ import json
 import pytest
 from click.testing import CliRunner
 
-from music_cluster.cli import cli
+from cratewise.cli import cli
 
 
 pytestmark = pytest.mark.slow

@@ -39,7 +39,7 @@ fallback from `skills/cratewise/SKILL.md`.
 
 ### Each release
 
-1. Set the new version in `music_cluster/__init__.py` (`__version__`).
+1. Set the new version in `cratewise/__init__.py` (`__version__`).
    `setup.py` and `cratewise --version` read it from there.
 2. Tag it: `git tag v2.1.0 && git push origin v2.1.0`. `build.yml` builds the
    desktop installers and drafts a GitHub release with them.

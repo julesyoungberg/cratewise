@@ -9,7 +9,7 @@ so `cratewise eval run --embedding NAME` can score it with the same
 simulated libraries as the hand features: the embedding on its own, and
 appended to the hand features.
 
-The models themselves live in `music_cluster/pretrained.py`, which the app
+The models themselves live in `cratewise/pretrained.py`, which the app
 uses too. What this module adds is a per-file cache for the eval datasets,
 keyed by the model, so a second run is instant.
 """

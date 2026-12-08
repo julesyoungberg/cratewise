@@ -71,7 +71,7 @@ def main() -> None:
                     python,
                     "-m",
                     "uvicorn",
-                    "music_cluster.api:app",
+                    "cratewise.api:app",
                     "--reload",
                     "--port",
                     str(args.port),

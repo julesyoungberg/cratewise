@@ -49,7 +49,7 @@ every CPU core. Lower it if a large library runs out of memory.
 `groups import-tree`) look inside subfolders unless you pass `--no-recursive`.
 
 **Nothing is written without asking.** Analysing, sorting, reviewing and
-discovering only change the database in `~/.music-cluster/`. Your audio files
+discovering only change the database in `~/.cratewise/`. Your audio files
 are only touched by `apply` (after a preview and a confirmation) and by `undo`.
 
 ---
@@ -68,7 +68,7 @@ cratewise init --db-path ~/DJ/library.db    # keep the database somewhere else
 
 | Option | Meaning |
 | --- | --- |
-| `--db-path PATH` | Where to put the database. Saved to the config as `database.path`. Default `~/.music-cluster/library.db`. |
+| `--db-path PATH` | Where to put the database. Saved to the config as `database.path`. Default `~/.cratewise/library.db`. |
 | `--profile music\|sample` | Profile of the first collection. `music` creates `My Folders`; `sample` creates `My Samples`. |
 
 Running `init` again is safe: existing data is kept.
@@ -84,7 +84,7 @@ cratewise info
 ```
 
 ```
-Database: /Users/you/.music-cluster/library.db
+Database: /Users/you/.cratewise/library.db
 Tracks:   3946 (3104 as music, 842 as sample)
 
 Collections:
@@ -109,7 +109,7 @@ cratewise config --set labeling.llm_enabled=true
 | `--set KEY=VALUE` | Set a dotted key. Repeatable. `true`/`yes`/`on` and `false`/`no`/`off` become booleans, `none`/`null` or an empty value clears the key, and numbers become numbers. |
 | `--json` | Print as JSON instead of YAML. |
 
-The file lives at `~/.music-cluster/config.yaml`. The settings that matter most
+The file lives at `~/.cratewise/config.yaml`. The settings that matter most
 are listed in the README under [Configuration](../README.md#configuration).
 After changing anything under `sorting`, run [`fit`](#fit) again; after
 changing anything under `feature_extraction`, re-analyse
@@ -595,8 +595,8 @@ cratewise apply 4 --mode symlink --yes
 | --- | --- |
 | `SESSION_ID` | The session number from `sort` or `sessions`. |
 | `--mode MODE` | `playlist`, `copy`, `move` or `symlink`. Default: `organize.mode` in the config, which is `playlist`. |
-| `--playlist-dir DIR` | Where playlist mode writes. Default `organize.playlist_dir` (`~/.music-cluster/playlists`). |
-| `--on-conflict POLICY` | When a file of the same name is already in the destination: `skip` (default), `rename` (add a number), or `overwrite`. With `overwrite` the replaced file is moved to `backups/` next to the database (`~/.music-cluster/backups/`, which uses space on that disk) and `undo` puts it back. Overwrite never replaces a folder or a file filed earlier in the same commit. |
+| `--playlist-dir DIR` | Where playlist mode writes. Default `organize.playlist_dir` (`~/.cratewise/playlists`). |
+| `--on-conflict POLICY` | When a file of the same name is already in the destination: `skip` (default), `rename` (add a number), or `overwrite`. With `overwrite` the replaced file is moved to `backups/` next to the database (`~/.cratewise/backups/`, which uses space on that disk) and `undo` puts it back. Overwrite never replaces a folder or a file filed earlier in the same commit. |
 | `--dry-run` | Print the plan and stop. Nothing is changed. |
 | `--yes` | Do not ask for confirmation. |
 | `--learn` / `--no-learn` | Add the filed tracks to their groups as new references. Default: `sorting.learn_on_commit` (on). Run `fit` afterwards to fold them in. |
@@ -851,7 +851,7 @@ cratewise eval run --all --folders ~/Music/DJ
 | `--suite NAME` | Repeatable: `beats-synthetic`, `keys-synthetic`, `sorting-fma`, `sorting-fma-sub`, `key-giantsteps`, `tempo-giantsteps`. Default: the synthetic suites. |
 | `--all` | Every suite whose data has been downloaded. |
 | `--folders DIR` | Also simulate sorting into this folder tree (read only). |
-| `--data-dir DIR` | Where datasets live. Default `~/.music-cluster-eval/data`. |
+| `--data-dir DIR` | Where datasets live. Default `~/.cratewise-eval/data`. |
 | `--trials N` | Simulated libraries per sorting suite. Default 50. |
 | `--limit N` | Use at most N files per dataset. |
 | `--quick` | Fewer synthetic variations. |
@@ -887,6 +887,13 @@ cratewise eval compare eval-report.json eval/baselines/synthetic.json --toleranc
 
 | Variable | Effect |
 | --- | --- |
-| `MUSIC_CLUSTER_DB` | Use this database file instead of `database.path`. Useful for keeping a separate library per setup. |
-| `MUSIC_CLUSTER_CONFIG` | Use this config file instead of `~/.music-cluster/config.yaml`. |
+| `CRATEWISE_DB` | Use this database file instead of `database.path`. Useful for keeping a separate library per setup. |
+| `CRATEWISE_CONFIG` | Use this config file instead of `~/.cratewise/config.yaml`. |
+| `CRATEWISE_CACHE` | Keep waveforms here instead of `cache/` beside the database. |
+| `CRATEWISE_EVAL_DATA` | Where `eval` keeps datasets, instead of `~/.cratewise-eval/data`. |
 | `ANTHROPIC_API_KEY` | Needed for LLM naming in discovery (with `pip install anthropic`). |
+
+The old `MUSIC_CLUSTER_DB`, `MUSIC_CLUSTER_CONFIG`, `MUSIC_CLUSTER_CACHE` and
+`MUSIC_CLUSTER_EVAL_DATA` names still work when the `CRATEWISE_` one is not
+set. A library made before the rename stays in `~/.music-cluster/` until
+`~/.cratewise/` holds a config or database (see [INSTALL.md](../INSTALL.md#install)).

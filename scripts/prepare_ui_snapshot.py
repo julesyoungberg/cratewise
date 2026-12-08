@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from music_cluster.config import Config  # noqa: E402
+from cratewise.config import Config  # noqa: E402
 
 
 def main() -> int:

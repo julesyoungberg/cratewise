@@ -102,7 +102,7 @@ jobs:
       - name: Stub the bundled artefacts
         run: |
           mkdir -p src-tauri/sidecar ui/build
-          printf '#!/bin/sh\n' > src-tauri/sidecar/music-cluster-api
+          printf '#!/bin/sh\n' > src-tauri/sidecar/cratewise-api
           echo '<!doctype html><title>stub</title>' > ui/build/index.html
 
       - name: Clippy

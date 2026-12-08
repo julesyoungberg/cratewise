@@ -1,7 +1,7 @@
 """Optional LLM assist for naming discovered groups.
 
 Entirely opt-in. Nothing else in the application depends on it, and every
-failure path falls back to the heuristic labels in :mod:`music_cluster.naming`.
+failure path falls back to the heuristic labels in :mod:`cratewise.naming`.
 Only track metadata (artist, title, genre tag, BPM) is sent — never audio.
 """
 

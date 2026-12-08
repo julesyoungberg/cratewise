@@ -8,8 +8,8 @@ re-analysing, error collection, pruning — can be tested exhaustively.
 import numpy as np
 import pytest
 
-from music_cluster import library
-from music_cluster.library import AnalysisResult
+from cratewise import library
+from cratewise.library import AnalysisResult
 from tests.conftest import FEATURE_DIM
 
 
@@ -203,7 +203,7 @@ class TestEmbedOnAnalyze:
 
     @pytest.fixture
     def fake_ast(self, monkeypatch):
-        from music_cluster import pretrained
+        from cratewise import pretrained
 
         embedded: list = []
 
@@ -274,7 +274,7 @@ class TestEmbedOnAnalyze:
     def test_a_broken_model_setup_fails_before_any_analysis(
         self, db, config, audio_tree, fake_extraction, monkeypatch
     ):
-        from music_cluster import pretrained
+        from cratewise import pretrained
 
         def missing(name):
             raise pretrained.MissingDependency("no torch")
@@ -292,7 +292,7 @@ class TestEmbedOnAnalyze:
     def test_an_embedding_failure_keeps_the_analysis_summary(
         self, db, config, audio_tree, fake_extraction, fake_ast, monkeypatch
     ):
-        from music_cluster import pretrained
+        from cratewise import pretrained
 
         def fail(paths, model_name, embedder=None):
             raise RuntimeError("model returned 1 rows for 8 clips")

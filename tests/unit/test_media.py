@@ -8,8 +8,8 @@ sliver of audio against an empty tail.
 import numpy as np
 import pytest
 
-from music_cluster import media
-from music_cluster.media import compute_waveform, media_type_for, parse_range_header
+from cratewise import media
+from cratewise.media import compute_waveform, media_type_for, parse_range_header
 
 
 pytest.importorskip("soundfile")

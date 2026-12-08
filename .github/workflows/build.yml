@@ -9,7 +9,7 @@ on:
       - 'src-tauri/**'
       - 'scripts/build_sidecar.py'
       - 'scripts/make_icons.py'
-      - 'music_cluster/server.py'
+      - 'cratewise/server.py'
       - 'requirements*.txt'
       - 'ui/**'
       - '.github/workflows/build.yml'
@@ -151,11 +151,11 @@ jobs:
             (cd "$RUNNER_TEMP" && "$appimage" --appimage-extract > /dev/null)
             dpkg-deb -x "$(find "$bundle/deb" -name '*.deb' | head -n 1)" "$RUNNER_TEMP/deb"
             sidecars=(
-              "$RUNNER_TEMP/squashfs-root/usr/libexec/music-cluster/sidecar/music-cluster-api"
-              "$RUNNER_TEMP/deb/usr/libexec/music-cluster/sidecar/music-cluster-api"
+              "$RUNNER_TEMP/squashfs-root/usr/libexec/cratewise/sidecar/cratewise-api"
+              "$RUNNER_TEMP/deb/usr/libexec/cratewise/sidecar/cratewise-api"
             )
           else
-            sidecars=("$(find "$bundle/macos" -path '*.app/Contents/Resources/sidecar/music-cluster-api' -type f | head -n 1)")
+            sidecars=("$(find "$bundle/macos" -path '*.app/Contents/Resources/sidecar/cratewise-api' -type f | head -n 1)")
           fi
           for sidecar in "${sidecars[@]}"; do
             python scripts/build_sidecar.py --smoke-test "$sidecar"

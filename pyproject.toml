@@ -41,7 +41,7 @@ ignore = [
 "tests/**" = ["B011"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["music_cluster"]
+known-first-party = ["cratewise"]
 lines-after-imports = 2
 
 [tool.ruff.format]
@@ -50,7 +50,7 @@ indent-style = "space"
 
 [tool.mypy]
 python_version = "3.10"
-files = ["music_cluster"]
+files = ["cratewise"]
 ignore_missing_imports = true
 warn_unused_configs = true
 warn_redundant_casts = true
@@ -81,7 +81,7 @@ filterwarnings = [
 ]
 
 [tool.coverage.run]
-source = ["music_cluster"]
+source = ["cratewise"]
 branch = true
 omit = ["*/__init__.py"]
 

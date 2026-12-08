@@ -10,7 +10,7 @@ Signals are used in order of trustworthiness: existing genre tags first
 
 A sample collection asks a different question — "what *are* these?" rather
 than "what genre is this?" — so under the sample profile both entry points
-hand off to :mod:`music_cluster.samples`, which answers it in the vocabulary
+hand off to :mod:`cratewise.samples`, which answers it in the vocabulary
 of a drum machine.
 """
 

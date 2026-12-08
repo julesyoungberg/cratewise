@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from music_cluster.embedding import EmbeddingSpace
-from music_cluster.sorter import (
+from cratewise.embedding import EmbeddingSpace
+from cratewise.sorter import (
     STATUS_AUTO,
     STATUS_UNMATCHED,
     GroupSorter,
@@ -73,6 +73,21 @@ def test_sorter_stored_without_spread_still_scores(rng):
     restored = GroupSorter.loads(sorter.dumps())
     assert restored.suggest(make_vector(rng, centres[0])).group_id is not None
     assert restored.suggest(np.full(FEATURE_DIM, 500.0)).status == STATUS_UNMATCHED
+
+
+def test_sorter_pickled_under_the_old_package_name_still_loads(rng):
+    """Sorters fitted before the rename name their classes under music_cluster."""
+    import pickle
+
+    sorter, centres, _ = build_sorter(rng)
+    # Protocol 0 writes module names as plain lines, so they can be swapped in place.
+    payload = pickle.dumps(pickle.loads(sorter.dumps()), protocol=0)
+    old = payload.replace(b"cratewise.", b"music_cluster.")
+    assert b"music_cluster.embedding" in old
+
+    restored = GroupSorter.loads(old)
+
+    assert restored.suggest(make_vector(rng, centres[0])).group_id is not None
 
 
 def test_ranked_list_is_ordered_and_normalised(rng):

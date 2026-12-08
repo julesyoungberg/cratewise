@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const uiDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(uiDir, '..');
-const workspace = process.env.MUSIC_CLUSTER_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
+const workspace = process.env.CRATEWISE_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
 const python = process.env.PYTHON ?? path.join(repoRoot, '.venv', 'bin', 'python');
 
 const API_PORT = 8123;
@@ -53,7 +53,7 @@ export default defineConfig({
       // before uvicorn binds the port Playwright waits for.
       command:
         `${python} scripts/seed_e2e_library.py ${workspace} && ` +
-        `${python} -m uvicorn music_cluster.api:app --host 127.0.0.1 --port ${API_PORT}`,
+        `${python} -m uvicorn cratewise.api:app --host 127.0.0.1 --port ${API_PORT}`,
       cwd: repoRoot,
       url: `http://127.0.0.1:${API_PORT}/api/info`,
       reuseExistingServer: !process.env.CI,
@@ -61,9 +61,9 @@ export default defineConfig({
       stdout: 'pipe',
       stderr: 'pipe',
       env: {
-        MUSIC_CLUSTER_DB: path.join(workspace, 'library.db'),
-        MUSIC_CLUSTER_CONFIG: path.join(workspace, 'config.yaml'),
-        MUSIC_CLUSTER_CACHE: path.join(workspace, 'cache')
+        CRATEWISE_DB: path.join(workspace, 'library.db'),
+        CRATEWISE_CONFIG: path.join(workspace, 'config.yaml'),
+        CRATEWISE_CACHE: path.join(workspace, 'cache')
       }
     },
     {

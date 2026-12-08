@@ -12,9 +12,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from music_cluster.config import Config
-from music_cluster.database import Database
-from music_cluster.features import build_layout
+from cratewise.config import Config
+from cratewise.database import Database
+from cratewise.features import build_layout
 
 
 LAYOUT = build_layout(20)
@@ -25,7 +25,7 @@ FEATURE_DIM = LAYOUT.dim
 def no_torch(monkeypatch):
     """Run every test as if PyTorch were missing, as CI is: music then sorts on
     the hand features despite the AST default. AST tests stub `require` back."""
-    from music_cluster import pretrained
+    from cratewise import pretrained
 
     def missing():
         raise pretrained.MissingDependency("PyTorch is stubbed out in tests")

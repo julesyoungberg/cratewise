@@ -13,7 +13,7 @@ on:
       - 'pyproject.toml'
       - 'README.md'
       - 'LICENSE'
-      - 'music_cluster/__init__.py'
+      - 'cratewise/__init__.py'
       - '.github/workflows/publish.yml'
   release:
     types: [published]
@@ -52,7 +52,7 @@ jobs:
           tag, wheel = sys.argv[1], Path(sys.argv[2]).name.split("-")[1]
           if Version(tag) != Version(wheel):
               sys.exit(f"The release tag says {tag}, but the package is {wheel}. "
-                       "Set __version__ in music_cluster/__init__.py.")
+                       "Set __version__ in cratewise/__init__.py.")
           PY
 
       - name: Install the wheel and run it

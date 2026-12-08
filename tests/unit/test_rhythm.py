@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from music_cluster import rhythm
+from cratewise import rhythm
 
 
 def _kick(steps):

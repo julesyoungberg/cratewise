@@ -135,8 +135,9 @@
   <div>
     <h1 class="text-2xl font-semibold">Settings</h1>
     <p class="mt-1 text-sm text-muted-foreground">
-      Everything here is also in <span class="font-mono text-xs">~/.music-cluster/config.yaml</span
-      >.
+      Everything here is also in <span class="font-mono text-xs">config.yaml</span> in the Cratewise
+      folder (<span class="font-mono text-xs">~/.cratewise</span>, or
+      <span class="font-mono text-xs">~/.music-cluster</span> for a library made before the rename).
     </p>
   </div>
 

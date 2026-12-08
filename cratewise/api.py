@@ -4,7 +4,7 @@ Long-running work (analysis, sorting, discovery) runs as a background task and
 is polled through ``/api/tasks/{id}`` — everything else is synchronous.
 
 Run with:
-    uvicorn music_cluster.api:app --reload --port 8000
+    uvicorn cratewise.api:app --reload --port 8000
 """
 
 import logging

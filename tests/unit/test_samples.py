@@ -7,7 +7,7 @@ unpitched is a kick" — not the measurement, which the extractor tests cover.
 
 import pytest
 
-from music_cluster import samples
+from cratewise import samples
 
 
 def descriptors(**overrides):

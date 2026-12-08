@@ -6,7 +6,7 @@ whole server (FastAPI, librosa, scikit-learn, torch and all) is frozen into a
 folder holding an executable and its libraries, and copied where Tauri bundles
 it as a resource:
 
-    src-tauri/sidecar/music-cluster-api[.exe]
+    src-tauri/sidecar/cratewise-api[.exe]
     src-tauri/sidecar/_internal/...
 
 A folder rather than one self-extracting file: that unpacks hundreds of MB to
@@ -26,7 +26,7 @@ from typing import Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 SIDECAR = ROOT / "src-tauri" / "sidecar"
-NAME = "music-cluster-api"
+NAME = "cratewise-api"
 
 # librosa, numba and scikit-learn all resolve parts of themselves at runtime,
 # so PyInstaller's static analysis alone leaves the binary broken. transformers 5
@@ -43,8 +43,8 @@ COLLECT_ALL = [
     "kernels",
 ]
 HIDDEN_IMPORTS = [
-    "music_cluster.api",
-    "music_cluster.server",
+    "cratewise.api",
+    "cratewise.server",
     "uvicorn.logging",
     "uvicorn.loops.auto",
     "uvicorn.protocols.http.auto",
@@ -81,7 +81,7 @@ def build(clean: bool) -> Path:
         shutil.rmtree(dist, ignore_errors=True)
 
     arguments = [
-        str(ROOT / "music_cluster" / "server.py"),
+        str(ROOT / "cratewise" / "server.py"),
         "--name",
         NAME,
         "--onedir",
@@ -175,9 +175,9 @@ def smoke_test(binary: Path) -> None:
     write_test_tone(tone)
     env = {
         **os.environ,
-        "MUSIC_CLUSTER_DB": str(workspace / "library.db"),
-        "MUSIC_CLUSTER_CONFIG": str(workspace / "config.yaml"),
-        "MUSIC_CLUSTER_CACHE": str(workspace / "cache"),
+        "CRATEWISE_DB": str(workspace / "library.db"),
+        "CRATEWISE_CONFIG": str(workspace / "config.yaml"),
+        "CRATEWISE_CACHE": str(workspace / "cache"),
     }
 
     # To a file, not a pipe: the model download's progress bars would fill an

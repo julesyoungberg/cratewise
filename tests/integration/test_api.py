@@ -13,10 +13,10 @@ from fastapi.testclient import TestClient
 @pytest.fixture
 def client(temp_dir, monkeypatch):
     """A client bound to a throwaway database and config."""
-    monkeypatch.setenv("MUSIC_CLUSTER_DB", str(temp_dir / "library.db"))
-    monkeypatch.setenv("MUSIC_CLUSTER_CONFIG", str(temp_dir / "config.yaml"))
+    monkeypatch.setenv("CRATEWISE_DB", str(temp_dir / "library.db"))
+    monkeypatch.setenv("CRATEWISE_CONFIG", str(temp_dir / "config.yaml"))
 
-    from music_cluster.api import app
+    from cratewise.api import app
 
     return TestClient(app)
 
@@ -24,8 +24,8 @@ def client(temp_dir, monkeypatch):
 @pytest.fixture
 def seeded(client, rng):
     """A collection with two fitted groups."""
-    from music_cluster.config import Config
-    from music_cluster.database import Database
+    from cratewise.config import Config
+    from cratewise.database import Database
 
     db = Database(Config().get_db_path())
     collection_id = db.create_collection("Test")
@@ -285,9 +285,9 @@ def test_an_unknown_profile_is_a_client_error(client):
 
 
 def test_tracks_can_be_filtered_by_profile(client, rng):
-    from music_cluster.config import Config
-    from music_cluster.database import Database
-    from music_cluster.features import build_layout
+    from cratewise.config import Config
+    from cratewise.database import Database
+    from cratewise.features import build_layout
 
     db = Database(Config().get_db_path())
     music_id = db.upsert_track("/fake/track.mp3", "track.mp3")
@@ -306,8 +306,8 @@ def test_tracks_can_be_filtered_by_profile(client, rng):
 
 
 def test_info_reports_what_was_analysed_under_each_profile(client, rng):
-    from music_cluster.config import Config
-    from music_cluster.database import Database
+    from cratewise.config import Config
+    from cratewise.database import Database
 
     db = Database(Config().get_db_path())
     track_id = db.upsert_track("/fake/one.mp3", "one.mp3")
@@ -319,8 +319,8 @@ def test_info_reports_what_was_analysed_under_each_profile(client, rng):
 
 
 def test_the_sample_view_of_a_music_only_track_is_a_404(client, rng):
-    from music_cluster.config import Config
-    from music_cluster.database import Database
+    from cratewise.config import Config
+    from cratewise.database import Database
 
     db = Database(Config().get_db_path())
     track_id = db.upsert_track("/fake/one.mp3", "one.mp3")
@@ -332,9 +332,9 @@ def test_the_sample_view_of_a_music_only_track_is_a_404(client, rng):
 
 
 def test_a_sample_track_reports_its_category_and_measurements(client, rng):
-    from music_cluster.config import Config
-    from music_cluster.database import Database
-    from music_cluster.extractor import FeatureExtractor
+    from cratewise.config import Config
+    from cratewise.database import Database
+    from cratewise.extractor import FeatureExtractor
     from tests.integration.test_sample_profile import SAMPLE_RATE, kick
 
     pytest.importorskip("soundfile")
@@ -425,7 +425,7 @@ def test_vocabulary_reports_counts_and_untagged(client, seeded):
 def test_tagging_runs_as_a_task(client, seeded):
     """Files are not real here, so every track fails — but the task reports it."""
     db, _, _ = seeded
-    from music_cluster.config import Config
+    from cratewise.config import Config
 
     config = Config()
     config.set(["performance", "num_workers"], 1)

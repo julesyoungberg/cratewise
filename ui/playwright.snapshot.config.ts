@@ -63,7 +63,7 @@ export default defineConfig({
       // Every run starts from a fresh copy of the seeded library.
       command:
         `${quote(python)} scripts/prepare_ui_snapshot.py ${quote(workspace)}${reseed} && ` +
-        `${quote(python)} -m uvicorn music_cluster.api:app --host 127.0.0.1 --port ${API_PORT}`,
+        `${quote(python)} -m uvicorn cratewise.api:app --host 127.0.0.1 --port ${API_PORT}`,
       cwd: repoRoot,
       url: `${apiBase}/api/info`,
       reuseExistingServer: false,
@@ -71,9 +71,9 @@ export default defineConfig({
       stdout: 'ignore',
       stderr: 'pipe',
       env: {
-        MUSIC_CLUSTER_DB: path.join(run, 'library.db'),
-        MUSIC_CLUSTER_CONFIG: path.join(run, 'config.yaml'),
-        MUSIC_CLUSTER_CACHE: path.join(run, 'cache')
+        CRATEWISE_DB: path.join(run, 'library.db'),
+        CRATEWISE_CONFIG: path.join(run, 'config.yaml'),
+        CRATEWISE_CACHE: path.join(run, 'cache')
       }
     },
     {

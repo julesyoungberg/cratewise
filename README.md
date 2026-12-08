@@ -36,7 +36,7 @@ by default.
 - **You define the groups.** It never invents a category. Discovery only
   proposes piles; nothing becomes a group until you promote it.
 - **Your files only change when you file or export.** Analysing, sorting,
-  reviewing and discovering only write to the database in `~/.music-cluster/`.
+  reviewing and discovering only write to the database in `~/.cratewise/`.
   Files change only with `apply`, `groups file`, `groups export` and
   `groups serato`.
 - **Filing shows its plan first.** `--dry-run` prints the plan and stops;
@@ -80,14 +80,14 @@ troubleshooting.
 ## Configure
 
 ```bash
-cratewise init              # creates ~/.music-cluster/library.db and config.yaml
+cratewise init              # creates ~/.cratewise/library.db and config.yaml
 cratewise config            # what's in effect
 cratewise info              # what's in the library
 ```
 
 Every setting has a default, and the [Configuration](#configuration) section
 lists the ones worth changing. To keep a separate library per DJ setup, point
-the `MUSIC_CLUSTER_DB` and `MUSIC_CLUSTER_CONFIG` environment variables at
+the `CRATEWISE_DB` and `CRATEWISE_CONFIG` environment variables at
 another folder.
 
 ## Using it
@@ -245,7 +245,7 @@ a sequencer. That separates a four-to-the-floor from a 2-step at the same
 how late the offbeat hats land.
 
 **What it is not.** Every tag is a readable rule over measured quantities
-(`music_cluster/tagging.py`), not a trained model, so each tag can be explained
+(`cratewise/tagging.py`), not a trained model, so each tag can be explained
 and is wrong in explainable ways. Genre comes mostly from tempo and beat type,
 so two genres that share both look alike; a genre tag already in the file tips
 close calls.
@@ -321,7 +321,7 @@ files win, and measured values only fill the gaps.
 
 ## Configuration
 
-`~/.music-cluster/config.yaml`, changed by hand, with
+`~/.cratewise/config.yaml`, changed by hand, with
 `cratewise config --set KEY=VALUE`, or in the desktop app's Settings. The
 settings that matter most:
 
@@ -448,7 +448,7 @@ Opus and AAC. See [FORMATS.md](FORMATS.md).
 ## Repository layout
 
 ```
-music_cluster/   the package: cli.py, api.py (the app's server), sorting, tagging, filing
+cratewise/       the package: cli.py, api.py (the app's server), sorting, tagging, filing
 ui/              the desktop app's interface (SvelteKit)
 src-tauri/       the desktop shell (Tauri)
 tests/           pytest: unit tests on synthetic data, end-to-end on generated audio

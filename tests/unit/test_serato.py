@@ -5,8 +5,8 @@ import struct
 
 import pytest
 
-from music_cluster import serato
-from music_cluster.djexport import ExportConflict
+from cratewise import serato
+from cratewise.djexport import ExportConflict
 
 
 @pytest.fixture

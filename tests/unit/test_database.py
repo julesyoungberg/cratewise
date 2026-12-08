@@ -5,7 +5,7 @@ import sqlite3
 import numpy as np
 import pytest
 
-from music_cluster.database import Database
+from cratewise.database import Database
 from tests.conftest import FEATURE_DIM
 
 
@@ -205,7 +205,7 @@ def test_an_undo_log_from_before_backups_gains_the_column(temp_dir):
 
 
 def test_the_database_directory_is_created_on_demand(temp_dir):
-    """A fresh desktop install has no ~/.music-cluster; the first use makes it.
+    """A fresh desktop install has no ~/.cratewise; the first use makes it.
 
     The CLI's `init` command creates it, but the packaged app has no such step,
     so a missing directory here would fail every request on first run.

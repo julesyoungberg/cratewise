@@ -78,9 +78,9 @@ def import_and_fit(
     db_path: str, config_path: str, music_root: Path, collection_name: str = "Crates"
 ) -> Optional[dict]:
     """Import the genre folders as groups and fit the sorter, as `init` + `fit` would."""
-    from music_cluster import groups as groups_mod
-    from music_cluster.config import Config
-    from music_cluster.database import Database
+    from cratewise import groups as groups_mod
+    from cratewise.config import Config
+    from cratewise.database import Database
 
     config = Config(config_path)
     config.set(["database", "path"], db_path)

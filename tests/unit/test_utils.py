@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from music_cluster import utils
+from cratewise import utils
 
 
 def touch(directory, name: str, content: bytes = b"x") -> str:

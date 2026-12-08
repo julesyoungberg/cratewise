@@ -7,7 +7,7 @@ track at energy 8, a baile funk edit. They sit alongside your groups, never
 instead of them, and nothing here moves a file.
 
 Every tag is a *rule over measured quantities*, in the same spirit as
-:mod:`music_cluster.samples`. There is no trained model. That is a
+:mod:`cratewise.samples`. There is no trained model. That is a
 limitation — a rule cannot hear that a track is "deep" the way a person can —
 but it means every tag can be explained, argued with and edited in one
 place, and a tag that is wrong is wrong for a reason you can read.
@@ -15,7 +15,7 @@ place, and a tag that is wrong is wrong for a reason you can read.
 What each tag is built from:
 
 **Beat type** — where the kick, snare and hats land in the bar, measured by
-:mod:`music_cluster.rhythm`. A four-to-the-floor has a kick on every beat; a
+:mod:`cratewise.rhythm`. A four-to-the-floor has a kick on every beat; a
 half-time groove has one snare per bar, on three; a 2-step drops the kick on
 three and syncopates the second one; breaks are busy with ghost snares;
 baile funk's low end plays the 3+3+2 tamborzão; dembow puts that 3+3+2 on

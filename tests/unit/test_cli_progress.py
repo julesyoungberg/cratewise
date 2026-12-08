@@ -1,4 +1,4 @@
-from music_cluster import cli
+from cratewise import cli
 
 
 def test_progress_bar_starts_a_new_bar_for_a_second_pass(monkeypatch):

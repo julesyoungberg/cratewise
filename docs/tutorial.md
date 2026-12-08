@@ -79,8 +79,8 @@ pip install -e .
 cratewise init
 ```
 
-`init` creates the database (`~/.music-cluster/library.db`), the settings file
-(`~/.music-cluster/config.yaml`) and a first collection called `My Folders`.
+`init` creates the database (`~/.cratewise/library.db`), the settings file
+(`~/.cratewise/config.yaml`) and a first collection called `My Folders`.
 [INSTALL.md](../INSTALL.md) covers other platforms, building the desktop app
 yourself, and troubleshooting.
 
@@ -345,7 +345,7 @@ skip, rename or overwrite).
 
 With **Overwrite**, the file that was already there is not deleted: it is
 moved to a backup folder next to the database
-(`~/.music-cluster/backups/`), and undo puts it back. The dry run marks those
+(`~/.cratewise/backups/`), and undo puts it back. The dry run marks those
 tracks *overwrites existing file, kept for undo*.
 
 - Each backup takes disk space where the database is. A crate on an external
@@ -525,7 +525,7 @@ candidates come back named *Kicks*, *Closed Hats*, *Basses* and so on.
 
 ## 12. Settings
 
-**Settings** changes the same values as `~/.music-cluster/config.yaml`.
+**Settings** changes the same values as `~/.cratewise/config.yaml`.
 Changes save as soon as you move a slider or click an option.
 
 ![Settings](images/settings.png)

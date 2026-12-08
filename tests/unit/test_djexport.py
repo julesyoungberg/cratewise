@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from music_cluster import djexport
+from cratewise import djexport
 
 
 @pytest.fixture
@@ -157,6 +157,17 @@ def test_an_export_refreshes_its_own_files_but_leaves_the_users_alone(crates):
     with pytest.raises(djexport.ExportConflict):
         djexport.export_collection(db, collection, str(out), "m3u8")
     assert (out / "House.m3u8").read_text() == "#EXTM3U\n/my/own/track.mp3\n"
+
+
+def test_an_export_refreshes_files_written_before_the_rename(crates):
+    db, collection, _, temp_dir = crates
+    out = temp_dir / "out"
+    out.mkdir()
+    (out / "House.m3u8").write_text("#EXTM3U\n# music-cluster export\n/old.mp3\n")
+
+    djexport.export_collection(db, collection, str(out), "m3u8")
+
+    assert "/old.mp3" not in (out / "House.m3u8").read_text()
 
 
 def test_groups_whose_names_clash_on_disk_get_separate_playlists(temp_dir, db):

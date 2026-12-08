@@ -10,9 +10,9 @@ import os
 import numpy as np
 import pytest
 
-from music_cluster import groups as groups_mod
-from music_cluster import organizer, sorting
-from music_cluster.discovery import promote_candidate, run_discovery
+from cratewise import groups as groups_mod
+from cratewise import organizer, sorting
+from cratewise.discovery import promote_candidate, run_discovery
 from tests.conftest import FEATURE_DIM, make_centres, make_vector
 
 

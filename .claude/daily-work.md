@@ -398,3 +398,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: stays 30.
 - Questions for Jules: rename the app, desktop shell and README prose to Cratewise?
+
+### 2026-12-07
+
+- Minutes: ~25 of 30 active. Subagents: 1 (reviewer).
+- State: main green at af3237d (#68). PR #69 (Dec 6) is green and reviewed; the cloud merge is blocked by the permission check, so it waits for Jules.
+- Retune AST auto-accept thresholds: no change. The Nov 9 Actions run (42617669952, FMA small, 2,500 tracks) already had AST's threshold sweep: at 0.7 / 0.08 AST is 80% precise at 34% coverage (hand features 68% at 5%), and `ece` is 0.035 on FMA. On the crates it is 55% at 4% (hand 34% at 2%). So 0.7 beats the hand default on both; a stricter value only trades coverage for precision, which is a choice for Jules, not a fix. Written into EVALUATION.md "Auto-filing on AST" and the `config.py` comment. PR linked in the thread.
+- Next (all need the Mac or Jules):
+  1. Try the AST desktop build on Jules's Mac (size, startup, Settings switch).
+  2. CLI-first README with real names from Jules's library.
+  3. AST lets more "belongs nowhere" tracks through auto-accept (14.8% vs 5.3% on FMA); novelty is still at chance with no lead to try.
+- Budget: stays 30.
+- Questions for Jules: merge #69? Rename the app, desktop shell and README prose to Cratewise? Want a stricter auto-accept (0.9: 92% precise, 6% coverage on FMA)?

@@ -495,4 +495,8 @@ See [EVALUATION.md](EVALUATION.md).
 
 ## License
 
-MIT, copyright Light Lands. See [LICENSE](LICENSE).
+Copyright 2026 Light Lands.
+
+Cratewise is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License, version 3 or (at your option) any
+later version (GPL-3.0-or-later). See [LICENSE](LICENSE) for the full text.

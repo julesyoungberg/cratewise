@@ -88,7 +88,7 @@ Fill these in `site/site.json`:
 | Key | What it needs |
 | --- | --- |
 | `name` | The product name shown on the page |
-| `license` | The license the code is released under (GPL-3.0). If it changes, change `LICENSE`, the License section of `README.md`, the `setup.py` classifier and `license` in `src-tauri/Cargo.toml` with it |
+| `license` | The license the code is released under (GPL-3.0-or-later). If it changes, change `LICENSE`, the License section of `README.md`, the `setup.py` classifier and `license` in `src-tauri/Cargo.toml` with it |
 | `site_url` | The address the site is served from, for link previews |
 | `contact_form_action` | A form endpoint that emails you, e.g. [Formspree](https://formspree.io) or [Basin](https://usebasin.com). The form posts `name`, `email` and `message` |
 | `newsletter_form_action` | The signup endpoint from a mailing list service, e.g. [Buttondown](https://buttondown.com). The form posts `email` |

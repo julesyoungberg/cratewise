@@ -1,9 +1,9 @@
 # Cratewise
 
-[![Lint](https://github.com/julesyoungberg/music-cluster/actions/workflows/lint.yml/badge.svg)](https://github.com/julesyoungberg/music-cluster/actions/workflows/lint.yml)
-[![Unit tests](https://github.com/julesyoungberg/music-cluster/actions/workflows/test-unit.yml/badge.svg)](https://github.com/julesyoungberg/music-cluster/actions/workflows/test-unit.yml)
-[![End-to-end tests](https://github.com/julesyoungberg/music-cluster/actions/workflows/test-e2e.yml/badge.svg)](https://github.com/julesyoungberg/music-cluster/actions/workflows/test-e2e.yml)
-[![Build desktop app](https://github.com/julesyoungberg/music-cluster/actions/workflows/build.yml/badge.svg)](https://github.com/julesyoungberg/music-cluster/actions/workflows/build.yml)
+[![Lint](https://github.com/julesyoungberg/cratewise/actions/workflows/lint.yml/badge.svg)](https://github.com/julesyoungberg/cratewise/actions/workflows/lint.yml)
+[![Unit tests](https://github.com/julesyoungberg/cratewise/actions/workflows/test-unit.yml/badge.svg)](https://github.com/julesyoungberg/cratewise/actions/workflows/test-unit.yml)
+[![End-to-end tests](https://github.com/julesyoungberg/cratewise/actions/workflows/test-e2e.yml/badge.svg)](https://github.com/julesyoungberg/cratewise/actions/workflows/test-e2e.yml)
+[![Build desktop app](https://github.com/julesyoungberg/cratewise/actions/workflows/build.yml/badge.svg)](https://github.com/julesyoungberg/cratewise/actions/workflows/build.yml)
 
 Sort new music, and samples, into the folders you already keep.
 
@@ -68,8 +68,8 @@ file breaks the app's link to it. Use `playlist` or `copy` filing for those.
 ## Install
 
 ```bash
-pipx install --python python3.12 git+https://github.com/julesyoungberg/music-cluster
-# or: uv tool install --python 3.12 git+https://github.com/julesyoungberg/music-cluster
+pipx install --python python3.12 git+https://github.com/julesyoungberg/cratewise
+# or: uv tool install --python 3.12 git+https://github.com/julesyoungberg/cratewise
 cratewise --help
 ```
 
@@ -422,7 +422,7 @@ the `skills/cratewise` folder into `~/.claude/skills/`.
 The same steps with audio previews and waveforms, for when you need to hear a
 track to decide between deep house and tech house. Installers for macOS,
 Windows and Linux are on the
-[releases page](https://github.com/julesyoungberg/music-cluster/releases); they
+[releases page](https://github.com/julesyoungberg/cratewise/releases); they
 bundle the analysis server, so only FFmpeg is needed alongside. From a checkout:
 
 ```bash

@@ -3,7 +3,7 @@ import re
 from setuptools import find_packages, setup
 
 
-REPO = "https://github.com/julesyoungberg/music-cluster"
+REPO = "https://github.com/julesyoungberg/cratewise"
 
 # The version is set once, in cratewise/__init__.py. It is read as text
 # because importing the package here would need its dependencies installed.

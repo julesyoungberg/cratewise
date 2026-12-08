@@ -160,6 +160,7 @@ class TestDataDir:
     @pytest.fixture
     def home(self, temp_dir, monkeypatch):
         monkeypatch.setenv("HOME", str(temp_dir))
+        monkeypatch.setenv("USERPROFILE", str(temp_dir))  # what expanduser reads on Windows
         for name in ("DB", "CONFIG", "CACHE"):
             monkeypatch.delenv(f"CRATEWISE_{name}", raising=False)
             monkeypatch.delenv(f"MUSIC_CLUSTER_{name}", raising=False)
@@ -167,11 +168,12 @@ class TestDataDir:
 
     @staticmethod
     def folders(config):
-        return {
-            os.path.dirname(config.config_path),
-            os.path.dirname(config.get_db_path()),
-            os.path.dirname(os.path.expanduser(config.get("organize", "playlist_dir"))),
-        }
+        paths = (
+            config.config_path,
+            config.get_db_path(),
+            os.path.expanduser(config.get("organize", "playlist_dir")),
+        )
+        return {os.path.normpath(os.path.dirname(path)) for path in paths}
 
     def test_a_new_install_uses_the_cratewise_folder(self, home):
         assert self.folders(Config()) == {str(home / ".cratewise")}

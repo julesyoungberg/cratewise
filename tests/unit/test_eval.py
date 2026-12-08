@@ -562,6 +562,7 @@ def test_an_embedding_needs_a_sorting_suite_and_is_checked_after_the_suites(monk
 
 def test_datasets_downloaded_before_the_rename_are_still_found(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))  # what expanduser reads on Windows
     monkeypatch.delenv("CRATEWISE_EVAL_DATA", raising=False)
     monkeypatch.delenv("MUSIC_CLUSTER_EVAL_DATA", raising=False)
     assert datasets.data_dir() == tmp_path / ".cratewise-eval" / "data"

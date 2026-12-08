@@ -61,8 +61,18 @@ cratewise check                                   # per-group accuracy and which
 
 Analysis takes about a second per track the first time. For a large library,
 run `cratewise analyze "$HOME/Music/DJ"` first and tell the person how long it may
-take. For samples (one-shots and loops), add `--profile sample` to `init` or
-`groups import-tree`. A collection's profile can't change later.
+take.
+
+For samples (one-shots and loops), the collection must be created as a sample
+collection, and its profile can't change later. `--profile` is ignored when the
+collection already exists, so name the collection on every command:
+
+```bash
+cratewise init --profile sample                   # creates the "My Samples" collection
+cratewise groups import-tree "$HOME/Samples/Drums" --collection "My Samples"
+cratewise fit --collection "My Samples"
+cratewise sort "$HOME/Downloads/Pack" --collection "My Samples" --auto-accept --no-review
+```
 
 If `check` shows two groups mixed up a lot, tell the person; they may want to
 merge them or add better reference tracks. Don't change their groups yourself.
@@ -84,13 +94,15 @@ step through it one track at a time:
 
 ```bash
 echo q | cratewise review 4             # show the next pending track and its suggestions
-printf '2\nq\n' | cratewise review 4    # file the shown track into suggestion 2, show the next
+printf '2\nq\n' | cratewise review 4    # choose suggestion 2 for the shown track, show the next
 printf 's\nq\n' | cratewise review 4    # skip the shown track (it is not filed)
-printf 'l\n3\nq\n' | cratewise review 4 # file it into group ID 3 (IDs from `cratewise groups list`)
+printf 'l\n3\nq\n' | cratewise review 4 # choose group ID 3 (IDs from `cratewise groups list`)
 ```
 
-Show the person each track with its suggestions and confidence, and record what
-they choose. If they want you to decide, say which tracks you filed and how
+Answering only records a decision in cratewise's database; nothing is filed
+until `apply`. A blank line counts as choosing suggestion 1, so always send an
+explicit answer. Show the person each track with its suggestions and
+confidence, and record what they choose. If they want you to decide, say which tracks you filed and how
 sure cratewise was. When the person is at a terminal, they can also run
 `cratewise review 4` themselves.
 
@@ -119,6 +131,11 @@ folders?" Wait for their answer.
 cratewise apply 4 --mode copy --yes
 ```
 
+By default `apply` also adds the filed tracks to their groups as new reference
+tracks, which changes the person's groups, and `undo` does not take them out
+again. Say so when you show the plan; if the person doesn't want that, add
+`--no-learn`.
+
 Report what was done and any failures, then give the undo command.
 
 ### 6. Undo
@@ -134,13 +151,23 @@ person before running it too: it deletes the copies.
 
 ## Other filing commands
 
-Each one shows its plan and has a dry run. Follow the same steps: dry run, show,
+These two show a plan and have a dry run. Follow the same steps: dry run, show,
 ask, then run with `--yes`.
 
 ```bash
 cratewise groups file "Minimal" --mode copy --dry-run   # gather a group's tracks into its folder
+cratewise undo 12 --yes                                 # undo it: the session ID it printed
+
 cratewise groups serato --dry-run                       # write groups as Serato crates
-cratewise groups export --output ./playlists --format rekordbox   # only writes new playlist files
+cratewise groups serato --remove --dry-run              # undo: delete the crates it wrote
+```
+
+`groups export` writes playlist files for DJ software. It has no dry run, so
+tell the person the folder and format and ask before running it. It refuses to
+replace a file it did not write, but replaces its own earlier exports.
+
+```bash
+cratewise groups export --output ./playlists --format rekordbox
 ```
 
 ## Useful read-only commands

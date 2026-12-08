@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from music_cluster import naming
-from music_cluster.features import build_layout
+from cratewise import naming
+from cratewise.features import build_layout
 
 
 LAYOUT = build_layout(20)

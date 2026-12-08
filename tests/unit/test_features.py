@@ -5,7 +5,7 @@ import itertools
 import numpy as np
 import pytest
 
-from music_cluster.features import (
+from cratewise.features import (
     FAMILIES,
     build_layout,
     describe_vector,

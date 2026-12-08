@@ -9,7 +9,7 @@ import path from 'node:path';
  */
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const workspace = process.env.MUSIC_CLUSTER_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
+const workspace = process.env.CRATEWISE_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
 const crate = path.join(workspace, 'filed-crate');
 
 test('copies a group into its folder and undoes it', async ({ page }) => {

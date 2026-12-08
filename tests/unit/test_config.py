@@ -5,7 +5,7 @@ import os
 import pytest
 import yaml
 
-from music_cluster.config import DEFAULT_CONFIG, Config
+from cratewise.config import DEFAULT_CONFIG, Config, data_dir
 
 
 class TestDefaults:
@@ -115,7 +115,7 @@ class TestSection:
 
 class TestPaths:
     def test_database_path_expands_a_tilde(self, temp_dir, monkeypatch):
-        monkeypatch.delenv("MUSIC_CLUSTER_DB", raising=False)
+        monkeypatch.delenv("CRATEWISE_DB", raising=False)
         config = Config(str(temp_dir / "config.yaml"))
         config.set(["database", "path"], "~/somewhere/library.db")
 
@@ -123,21 +123,21 @@ class TestPaths:
         assert config.get_db_path().endswith("somewhere/library.db")
 
     def test_the_environment_overrides_the_configured_database(self, temp_dir, monkeypatch):
-        monkeypatch.setenv("MUSIC_CLUSTER_DB", str(temp_dir / "override.db"))
+        monkeypatch.setenv("CRATEWISE_DB", str(temp_dir / "override.db"))
         config = Config(str(temp_dir / "config.yaml"))
         config.set(["database", "path"], "~/ignored.db")
 
         assert config.get_db_path() == str(temp_dir / "override.db")
 
     def test_the_cache_directory_sits_beside_the_database_by_default(self, temp_dir, monkeypatch):
-        monkeypatch.delenv("MUSIC_CLUSTER_CACHE", raising=False)
-        monkeypatch.setenv("MUSIC_CLUSTER_DB", str(temp_dir / "library.db"))
+        monkeypatch.delenv("CRATEWISE_CACHE", raising=False)
+        monkeypatch.setenv("CRATEWISE_DB", str(temp_dir / "library.db"))
         config = Config(str(temp_dir / "config.yaml"))
 
         assert config.get_cache_dir() == os.path.join(str(temp_dir), "cache")
 
     def test_the_environment_overrides_the_cache_directory(self, temp_dir, monkeypatch):
-        monkeypatch.setenv("MUSIC_CLUSTER_CACHE", str(temp_dir / "elsewhere"))
+        monkeypatch.setenv("CRATEWISE_CACHE", str(temp_dir / "elsewhere"))
         config = Config(str(temp_dir / "config.yaml"))
 
         assert config.get_cache_dir() == str(temp_dir / "elsewhere")
@@ -145,9 +145,35 @@ class TestPaths:
     def test_the_config_path_itself_can_come_from_the_environment(self, temp_dir, monkeypatch):
         path = temp_dir / "from-env.yaml"
         path.write_text(yaml.dump({"sorting": {"neighbors": 3}}))
-        monkeypatch.setenv("MUSIC_CLUSTER_CONFIG", str(path))
+        monkeypatch.setenv("CRATEWISE_CONFIG", str(path))
 
         assert Config().get("sorting", "neighbors") == 3
+
+    def test_the_old_environment_names_still_work(self, temp_dir, monkeypatch):
+        monkeypatch.delenv("CRATEWISE_DB", raising=False)
+        monkeypatch.setenv("MUSIC_CLUSTER_DB", str(temp_dir / "old.db"))
+
+        assert Config(str(temp_dir / "config.yaml")).get_db_path() == str(temp_dir / "old.db")
+
+
+class TestDataDir:
+    def test_a_new_install_uses_the_cratewise_folder(self, temp_dir, monkeypatch):
+        monkeypatch.setenv("HOME", str(temp_dir))
+
+        assert data_dir() == "~/.cratewise"
+
+    def test_a_library_from_before_the_rename_stays_where_it_is(self, temp_dir, monkeypatch):
+        monkeypatch.setenv("HOME", str(temp_dir))
+        (temp_dir / ".music-cluster").mkdir()
+
+        assert data_dir() == "~/.music-cluster"
+
+    def test_the_cratewise_folder_wins_once_it_exists(self, temp_dir, monkeypatch):
+        monkeypatch.setenv("HOME", str(temp_dir))
+        (temp_dir / ".music-cluster").mkdir()
+        (temp_dir / ".cratewise").mkdir()
+
+        assert data_dir() == "~/.cratewise"
 
 
 class TestExtractorConfig:
@@ -191,7 +217,7 @@ class TestExtractorConfig:
 
     @pytest.mark.parametrize("profile", [None, "music", "sample"])
     def test_the_result_can_be_passed_straight_to_the_extractor(self, temp_dir, profile):
-        from music_cluster.extractor import FeatureExtractor
+        from cratewise.extractor import FeatureExtractor
 
         config = Config(str(temp_dir / "config.yaml"))
         FeatureExtractor(**config.extractor_config(profile))

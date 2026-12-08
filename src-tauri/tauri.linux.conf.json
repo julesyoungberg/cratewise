@@ -4,7 +4,7 @@
       "resources": [],
       "deb": {
         "files": {
-          "/usr/libexec/music-cluster/sidecar": "sidecar"
+          "/usr/libexec/cratewise/sidecar": "sidecar"
         }
       }
     }

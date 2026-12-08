@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from music_cluster.clustering import (
+from cratewise.clustering import (
     ALGORITHMS,
     GRANULARITY_MULTIPLIERS,
     NOISE_LABEL,

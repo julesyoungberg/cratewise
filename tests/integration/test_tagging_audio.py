@@ -9,8 +9,8 @@ folding into bars — and assert the tag a DJ would give.
 import numpy as np
 import pytest
 
-from music_cluster import rhythm, tagging
-from music_cluster.library import analyze_paths, tag_tracks
+from cratewise import rhythm, tagging
+from cratewise.library import analyze_paths, tag_tracks
 from tests.drums import SAMPLE_RATE, render
 
 

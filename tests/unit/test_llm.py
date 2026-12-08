@@ -9,8 +9,8 @@ import types
 
 import pytest
 
-from music_cluster import llm
-from music_cluster.config import Config
+from cratewise import llm
+from cratewise.config import Config
 
 
 @pytest.fixture

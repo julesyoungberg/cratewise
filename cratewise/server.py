@@ -5,7 +5,7 @@ to install Python, so it needs a real ``main()`` to build against — importing
 ``uvicorn`` by module string works from a checkout but not from a frozen
 executable.
 
-    python -m music_cluster.server --port 8000
+    python -m cratewise.server --port 8000
 """
 
 import argparse
@@ -34,7 +34,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.reload:
         # Reloading needs an import string so the worker can re-import the app.
         uvicorn.run(
-            "music_cluster.api:app",
+            "cratewise.api:app",
             host=args.host,
             port=args.port,
             reload=True,
@@ -42,7 +42,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
         return 0
 
-    from music_cluster.api import app
+    from cratewise.api import app
 
     # Announce the address on stdout before serving: the desktop shell reads
     # this line to learn which port it ended up on.

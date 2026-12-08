@@ -50,10 +50,18 @@ pip install -e .
 cratewise init
 ```
 
-`init` creates `~/.music-cluster/library.db` and `~/.music-cluster/config.yaml`.
+`init` creates `~/.cratewise/library.db` and `~/.cratewise/config.yaml`.
 Both locations can be changed in the config, or overridden per run with the
-`MUSIC_CLUSTER_DB` and `MUSIC_CLUSTER_CONFIG` environment variables — useful for
+`CRATEWISE_DB` and `CRATEWISE_CONFIG` environment variables — useful for
 keeping a separate database per DJ setup.
+
+A library made before the rename to Cratewise lives in `~/.music-cluster/`.
+Cratewise keeps using that folder (database, backups and undo history) as long
+as `~/.cratewise/` does not exist, and still reads the old `MUSIC_CLUSTER_DB`,
+`MUSIC_CLUSTER_CONFIG` and `MUSIC_CLUSTER_CACHE` variables. To move to the new
+folder, rename `~/.music-cluster` to `~/.cratewise` and change any
+`~/.music-cluster` paths in `config.yaml` (`database.path`,
+`organize.playlist_dir`).
 
 ## Desktop UI
 
@@ -151,7 +159,7 @@ check; CI attaches it to every pull request as the `ui-snapshots` artifact. See
 ## Troubleshooting
 
 **`command not found: cratewise`** — activate the virtualenv, or use
-`python -m music_cluster.cli` instead. If it persists, reinstall. A checkout
+`python -m cratewise.cli` instead. If it persists, reinstall. A checkout
 installed under the package name `music-cluster` needs that removed first:
 
 ```bash
@@ -175,7 +183,7 @@ non-empty groups before it can be fitted. `cratewise groups list` shows
 which are empty.
 
 **The UI says it cannot reach the API** — start it with `python start-dev.py`,
-or run `uvicorn music_cluster.api:app --port 8000` yourself. If you moved the
+or run `uvicorn cratewise.api:app --port 8000` yourself. If you moved the
 API to another port, set `VITE_API_BASE` when running the UI.
 
 ## Upgrading from 1.x

@@ -1,4 +1,4 @@
-"""Configuration management for music-cluster."""
+"""Configuration management for Cratewise."""
 
 import copy
 import os
@@ -9,9 +9,30 @@ import yaml
 from . import profiles
 
 
+DATA_DIR = "~/.cratewise"
+# Where libraries made before the rename to Cratewise live. It stays in use until
+# ~/.cratewise exists, so the database, its backups and undo history keep working;
+# nothing is moved or deleted.
+OLD_DATA_DIR = "~/.music-cluster"
+
+
+def data_dir() -> str:
+    """The folder for the database, config and playlists, as a ``~`` path."""
+    if not os.path.exists(os.path.expanduser(DATA_DIR)) and os.path.exists(
+        os.path.expanduser(OLD_DATA_DIR)
+    ):
+        return OLD_DATA_DIR
+    return DATA_DIR
+
+
+def env(name: str) -> Optional[str]:
+    """``CRATEWISE_<name>``, or the ``MUSIC_CLUSTER_<name>`` it replaced."""
+    return os.environ.get(f"CRATEWISE_{name}") or os.environ.get(f"MUSIC_CLUSTER_{name}")
+
+
 DEFAULT_CONFIG: Dict[str, Any] = {
     "database": {
-        "path": "~/.music-cluster/library.db",
+        "path": f"{data_dir()}/library.db",
     },
     "feature_extraction": {
         "sample_rate": 44100,
@@ -76,7 +97,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         # playlist | copy | move | symlink
         "mode": "playlist",
         "playlist_format": "m3u8",
-        "playlist_dir": "~/.music-cluster/playlists",
+        "playlist_dir": f"{data_dir()}/playlists",
         "relative_paths": False,
         "on_conflict": "skip",  # skip | rename | overwrite
         "dry_run_first": True,
@@ -105,9 +126,7 @@ class Config:
 
     def __init__(self, config_path: Optional[str] = None):
         if config_path is None:
-            config_path = os.environ.get(
-                "MUSIC_CLUSTER_CONFIG", os.path.expanduser("~/.music-cluster/config.yaml")
-            )
+            config_path = env("CONFIG") or os.path.expanduser(f"{data_dir()}/config.yaml")
 
         self.config_path = config_path
         self.config = self._load_config()
@@ -183,22 +202,18 @@ class Config:
         return resolved
 
     def get_db_path(self) -> str:
-        path = os.environ.get("MUSIC_CLUSTER_DB") or self.get(
-            "database", "path", default="~/.music-cluster/library.db"
-        )
+        path = env("DB") or self.get("database", "path", default=f"{data_dir()}/library.db")
         return os.path.expanduser(path)
 
     def get_cache_dir(self) -> str:
         """Where derived data (waveforms) lives — beside the database by default."""
-        path = os.environ.get("MUSIC_CLUSTER_CACHE") or self.get(
-            "database", "cache_dir", default=None
-        )
+        path = env("CACHE") or self.get("database", "cache_dir", default=None)
         if not path:
             path = os.path.join(os.path.dirname(self.get_db_path()), "cache")
         return os.path.expanduser(path)
 
     def extractor_config(self, profile: Optional[str] = None) -> Dict[str, Any]:
-        """Keyword arguments for :class:`~music_cluster.extractor.FeatureExtractor`."""
+        """Keyword arguments for :class:`~cratewise.extractor.FeatureExtractor`."""
         section = self.section("feature_extraction", profile)
         return {
             "sample_rate": section.get("sample_rate", 44100),

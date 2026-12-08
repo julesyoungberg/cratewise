@@ -1,6 +1,6 @@
 """Tag rules, read from measurements rather than audio.
 
-Every rule in :mod:`music_cluster.tagging` is a claim about what a groove or
+Every rule in :mod:`cratewise.tagging` is a claim about what a groove or
 a mood measures like. These tests state those claims with hand-built
 measurements, so a rule that drifts shows up here without decoding a file.
 """
@@ -10,7 +10,7 @@ from typing import Dict, List, Optional
 import numpy as np
 import pytest
 
-from music_cluster import rhythm, tagging
+from cratewise import rhythm, tagging
 
 
 def bar(steps: List[int], strength: float = 1.0) -> List[float]:

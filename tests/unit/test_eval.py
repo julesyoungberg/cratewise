@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from music_cluster.eval import datasets, metrics, report, sorting_sim
+from cratewise.eval import datasets, metrics, report, sorting_sim
 from tests.conftest import FEATURE_DIM
 
 
@@ -282,7 +282,7 @@ def test_a_suite_that_loses_its_numbers_regresses():
 
 
 def test_only_missing_data_is_a_skip(monkeypatch):
-    from music_cluster.eval import runner
+    from cratewise.eval import runner
 
     def broken(**_kwargs):
         raise ValueError("a real bug")
@@ -295,7 +295,7 @@ def test_only_missing_data_is_a_skip(monkeypatch):
 
 
 def test_analysis_cache_retries_failures_and_follows_the_code(temp_dir, monkeypatch):
-    from music_cluster.eval import analysis
+    from cratewise.eval import analysis
 
     audio = temp_dir / "a.mp3"
     audio.write_bytes(b"x")
@@ -326,7 +326,7 @@ def test_analysis_cache_retries_failures_and_follows_the_code(temp_dir, monkeypa
 def test_a_corrupt_preview_is_downloaded_again(temp_dir, monkeypatch):
     import hashlib
 
-    from music_cluster.eval import download
+    from cratewise.eval import download
 
     repo = temp_dir / "giantsteps-key-dataset"
     (repo / "md5").mkdir(parents=True)
@@ -349,7 +349,7 @@ def test_a_corrupt_preview_is_downloaded_again(temp_dir, monkeypatch):
 
 
 def test_beat_genre_accuracy_counts_only_unambiguous_genres():
-    from music_cluster.eval import tag_suites
+    from cratewise.eval import tag_suites
 
     genres = ["techno", "techno", "dubstep", "drum-and-bass", "drum-and-bass", "chill-out"]
     beats = ["four_on_floor", "breakbeat", "half_time", "two_step", "beatless", "backbeat"]
@@ -359,8 +359,8 @@ def test_beat_genre_accuracy_counts_only_unambiguous_genres():
 
 
 def test_beat_misses_list_wrong_beats_with_their_bar():
-    from music_cluster.eval import tag_suites
-    from music_cluster.eval.datasets import Item
+    from cratewise.eval import tag_suites
+    from cratewise.eval.datasets import Item
 
     # A techno bar with the kick a sixteenth late: 48 steps, kick on 3, 15, 27, 39.
     kick = [0.0] * 48
@@ -400,7 +400,7 @@ def test_beat_misses_list_wrong_beats_with_their_bar():
 
 
 def test_beat_misses_count_onsets_per_beat_on_the_slow_reading():
-    from music_cluster.eval import tag_suites
+    from cratewise.eval import tag_suites
 
     # 8 onsets a second: 5.65 a beat at 85, the reading the double-time check saw.
     doubled = {"bpm": 170.0, "double_time": True, "onset_rate": 8.0}
@@ -410,7 +410,7 @@ def test_beat_misses_count_onsets_per_beat_on_the_slow_reading():
 
 
 def test_markdown_lists_beat_misses():
-    from music_cluster.eval import report
+    from cratewise.eval import report
 
     miss = {
         "track": "a.LOFI.mp3",
@@ -442,7 +442,7 @@ def test_markdown_lists_beat_misses():
 
 
 def test_embeddings_pool_windows_and_are_cached(temp_dir, monkeypatch):
-    from music_cluster.eval import pretrained
+    from cratewise.eval import pretrained
 
     paths = []
     # More than one batch, so the decode running ahead must keep tracks in order.
@@ -494,7 +494,7 @@ def test_embeddings_pool_windows_and_are_cached(temp_dir, monkeypatch):
 
 
 def test_an_embedding_is_scored_alone_and_with_the_features(rng, monkeypatch):
-    from music_cluster.eval import pretrained, runner
+    from cratewise.eval import pretrained, runner
 
     x, y, who = _library(rng, groups=5, artists=6, per_artist=4)
     items = [
@@ -527,7 +527,7 @@ def test_an_embedding_is_scored_alone_and_with_the_features(rng, monkeypatch):
 
 
 def test_a_failed_embedding_keeps_the_hand_feature_result(rng, monkeypatch):
-    from music_cluster.eval import analysis, pretrained, runner
+    from cratewise.eval import analysis, pretrained, runner
 
     x, y, who = _library(rng, groups=4, artists=4, per_artist=4)
     items = [
@@ -549,7 +549,7 @@ def test_a_failed_embedding_keeps_the_hand_feature_result(rng, monkeypatch):
 
 
 def test_an_embedding_needs_a_sorting_suite_and_is_checked_after_the_suites(monkeypatch):
-    from music_cluster.eval import pretrained, runner
+    from cratewise.eval import pretrained, runner
 
     loaded = []
     monkeypatch.setattr(pretrained, "check", loaded.append)
@@ -558,3 +558,14 @@ def test_an_embedding_needs_a_sorting_suite_and_is_checked_after_the_suites(monk
     with pytest.raises(ValueError, match="only scored on the sorting suites"):
         runner.run(["keys-synthetic"], embeddings=["ast"], echo=lambda _m: None)
     assert loaded == []
+
+
+def test_datasets_downloaded_before_the_rename_are_still_found(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("CRATEWISE_EVAL_DATA", raising=False)
+    monkeypatch.delenv("MUSIC_CLUSTER_EVAL_DATA", raising=False)
+    assert datasets.data_dir() == tmp_path / ".cratewise-eval" / "data"
+
+    (tmp_path / ".music-cluster-eval" / "data").mkdir(parents=True)
+
+    assert datasets.data_dir() == tmp_path / ".music-cluster-eval" / "data"

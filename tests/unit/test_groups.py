@@ -9,8 +9,8 @@ import os
 import numpy as np
 import pytest
 
-from music_cluster import groups as groups_mod
-from music_cluster import library
+from cratewise import groups as groups_mod
+from cratewise import library
 from tests.conftest import FEATURE_DIM, make_centres, make_vector
 
 
@@ -386,7 +386,7 @@ class TestPretrainedFeatureSet:
     @pytest.fixture
     def fake_ast(self, monkeypatch, rng):
         """Stub the AST model: each group folder gets its own 16-dim region."""
-        from music_cluster import pretrained
+        from cratewise import pretrained
 
         centres: dict = {}
         embedded: list = []
@@ -458,7 +458,7 @@ class TestPretrainedFeatureSet:
     def test_sorting_on_ast_keeps_a_track_that_could_not_be_embedded(
         self, db, config, populated, fake_ast, rng
     ):
-        from music_cluster import sorting
+        from cratewise import sorting
 
         collection_id, membership, _ = populated
         self._with_ast(db, collection_id)

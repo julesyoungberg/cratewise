@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from music_cluster import organizer
+from cratewise import organizer
 
 
 def make_file(directory, name, content=b"audio"):

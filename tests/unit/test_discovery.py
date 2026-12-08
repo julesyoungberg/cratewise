@@ -2,7 +2,7 @@
 
 import pytest
 
-from music_cluster import discovery
+from cratewise import discovery
 from tests.conftest import FEATURE_DIM, make_centres, make_vector
 
 
@@ -113,7 +113,7 @@ class TestRunDiscovery:
     def test_an_llm_failure_leaves_the_heuristic_names_in_place(
         self, db, config, pile, monkeypatch
     ):
-        monkeypatch.setattr("music_cluster.llm.suggest_names", lambda *a, **k: {})
+        monkeypatch.setattr("cratewise.llm.suggest_names", lambda *a, **k: {})
 
         result = discovery.run_discovery(
             db,
@@ -131,7 +131,7 @@ class TestRunDiscovery:
         self, db, config, pile, monkeypatch
     ):
         monkeypatch.setattr(
-            "music_cluster.llm.suggest_names",
+            "cratewise.llm.suggest_names",
             lambda candidates, cfg, **_: {
                 c["candidate_index"]: f"LLM {c['candidate_index']}" for c in candidates
             },

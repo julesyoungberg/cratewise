@@ -18,7 +18,7 @@ The method is deliberately plain:
 4. Choose which beat is "the one" by where the kick sits and the snare does not.
 
 Everything returned is a plain number or list, so the rules that turn it into
-tags (:mod:`music_cluster.tagging`) can be tested without any audio at all.
+tags (:mod:`cratewise.tagging`) can be tested without any audio at all.
 """
 
 import logging

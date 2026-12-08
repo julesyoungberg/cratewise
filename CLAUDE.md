@@ -7,9 +7,9 @@ explains the product, INSTALL.md covers setup and troubleshooting, EVALUATION.md
 the eval harness, docs/cli.md every command, docs/publishing.md releasing to
 PyPI and the landing page in `site/`.
 
-Python package and CLI in `music_cluster/` (FastAPI + SQLite), SvelteKit +
+Python package and CLI in `cratewise/` (FastAPI + SQLite), SvelteKit +
 Tailwind UI in `ui/`, Tauri 1 desktop shell in `src-tauri/`. The desktop app
-runs a frozen copy of the API: `music_cluster/server.py` is its entry point,
+runs a frozen copy of the API: `cratewise/server.py` is its entry point,
 built by `scripts/build_sidecar.py`.
 
 ## Never
@@ -25,8 +25,9 @@ built by `scripts/build_sidecar.py`.
 - Never hand-edit or regenerate `package-lock.json` (root and `ui/`) or
   `src-tauri/Cargo.lock` outside a dependency change; install with `npm ci`.
 - Never run the CLI or API by hand against the default library
-  (`~/.music-cluster/library.db`): it is the owner's real one. Point
-  `MUSIC_CLUSTER_DB`, `MUSIC_CLUSTER_CONFIG` and `MUSIC_CLUSTER_CACHE` at a temp
+  (`~/.cratewise/library.db`, or `~/.music-cluster/` for a library made
+  before the rename): it is the owner's real one. Point
+  `CRATEWISE_DB`, `CRATEWISE_CONFIG` and `CRATEWISE_CACHE` at a temp
   directory, as `tests/e2e/conftest.py` does.
 
 ## Commands

@@ -1,6 +1,6 @@
 """Recognising what a one-shot is: a kick, a snare, a clap, a hat, a bass, a chord.
 
-The rest of music-cluster deliberately refuses to invent categories — the DJ's
+The rest of Cratewise deliberately refuses to invent categories — the DJ's
 folders are the categories. Nothing here changes that. What this module does is
 *suggest*, so that a discovery run over an unsorted sample pack hands back
 "Kicks" and "Closed Hats" instead of "Candidate 7" and "Candidate 12". Every

@@ -10,8 +10,8 @@ import sqlite3
 import numpy as np
 import pytest
 
-from music_cluster.database import SCHEMA_VERSION, Database
-from music_cluster.features import build_layout
+from cratewise.database import SCHEMA_VERSION, Database
+from cratewise.features import build_layout
 
 
 MUSIC_DIM = build_layout(20, "music").dim

@@ -21,7 +21,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 @pytest.fixture
 def client(workspace):
-    from music_cluster.api import app
+    from cratewise.api import app
 
     return TestClient(app)
 

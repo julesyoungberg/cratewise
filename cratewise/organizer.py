@@ -19,15 +19,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
+from .config import data_dir
 from .database import Database
 from .utils import ensure_directory, get_relative_path
 
 
 MODES = ("playlist", "copy", "move", "symlink")
 
-# Written into every playlist and export file music-cluster creates, so a later
+# Written into every playlist and export file Cratewise creates, so a later
 # export can tell its own files (safe to refresh) from the user's (left alone).
-EXPORT_MARKER = "music-cluster export"
+EXPORT_MARKER = "cratewise export"
+# Files written before the rename to Cratewise carry this one instead.
+OLD_EXPORT_MARKER = "music-cluster export"
 CONFLICT_POLICIES = ("skip", "rename", "overwrite")
 
 
@@ -142,9 +145,7 @@ def plan_commit(
         by_group.setdefault(group_id, []).append(assignment)
 
     if mode == "playlist":
-        directory = os.path.abspath(
-            os.path.expanduser(playlist_dir or "~/.music-cluster/playlists")
-        )
+        directory = os.path.abspath(os.path.expanduser(playlist_dir or f"{data_dir()}/playlists"))
         for group_id, items in by_group.items():
             group = groups_by_id[group_id]
             filename = _safe_filename(group["name"]) + f".{playlist_format}"

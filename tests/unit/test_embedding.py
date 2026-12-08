@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from music_cluster.embedding import PROJECTIONS, EmbeddingSpace
-from music_cluster.features import build_layout
+from cratewise.embedding import PROJECTIONS, EmbeddingSpace
+from cratewise.features import build_layout
 
 
 LAYOUT = build_layout(20)

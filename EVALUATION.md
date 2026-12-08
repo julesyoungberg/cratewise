@@ -16,7 +16,7 @@ cratewise eval run --all                   # every suite whose data is present
 cratewise eval run --folders ~/Music/DJ    # simulate sorting into your own folder tree
 ```
 
-Datasets live in `~/.music-cluster-eval/data` (or `$MUSIC_CLUSTER_EVAL_DATA`, or
+Datasets live in `~/.cratewise-eval/data` (or `$CRATEWISE_EVAL_DATA`, or
 `--data-dir`), and the analysis cache in a `.cache` folder inside it: never in
 the repository and never in your library database. Each file is decoded once;
 later runs read the cache until the measuring code (`extractor.py`,
@@ -232,7 +232,7 @@ before the user confirms.
 
 `.github/workflows/eval.yml` runs the synthetic suites against
 `eval/baselines/synthetic.json` on every pull request that touches
-`music_cluster/`, and weekly. The dataset suites run from the
+`cratewise/`, and weekly. The dataset suites run from the
 Actions tab (`workflow_dispatch`) with the suites to run as input; the
 downloaded data is cached between runs. Those runs report their numbers but
 are not gated: compare them against `datasets.json` by hand, as above.
@@ -241,6 +241,6 @@ are not gated: compare them against `datasets.json` by hand, as above.
 
 Write a function that returns a dict with a `headline` of numbers (and
 `lower_is_better` naming any where smaller is better), register it in
-`music_cluster/eval/runner.py`, and add a loader to
-`music_cluster/eval/datasets.py` if it needs new data. Unit-test the metric on
+`cratewise/eval/runner.py`, and add a loader to
+`cratewise/eval/datasets.py` if it needs new data. Unit-test the metric on
 hand-made numbers in `tests/unit/test_eval.py`.

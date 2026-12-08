@@ -2,7 +2,7 @@
 
 import pytest
 
-from music_cluster import tagging
+from cratewise import tagging
 
 
 def payload(genre="house", beat="four_on_floor", moods=("dark",), energy=0.6, **extra):

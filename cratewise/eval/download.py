@@ -1,7 +1,7 @@
 """Fetch the public datasets the harness scores against.
 
-Everything lands under the eval data directory (``~/.music-cluster-eval/data``
-by default, or ``$MUSIC_CLUSTER_EVAL_DATA``), never inside the repository and
+Everything lands under the eval data directory (``~/.cratewise-eval/data``
+by default, or ``$CRATEWISE_EVAL_DATA``), never inside the repository and
 never anywhere near the user's library. Re-running a download skips what is
 already complete: an archive whose size matches what the server reports, a
 preview whose checksum matches the published one, an unpacked archive whose

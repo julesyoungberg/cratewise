@@ -21,9 +21,9 @@ use tauri::{Manager, RunEvent, WindowBuilder, WindowUrl};
 /// `libexec/` instead (tauri.linux.conf.json): the AppImage tool rewrites every
 /// library under `lib/`, and the sidecar's libraries must stay as built.
 const SIDECAR: &str = if cfg!(windows) {
-    "sidecar/music-cluster-api.exe"
+    "sidecar/cratewise-api.exe"
 } else {
-    "sidecar/music-cluster-api"
+    "sidecar/cratewise-api"
 };
 
 /// The sidecar process, kept so it can be killed on shutdown.
@@ -55,7 +55,7 @@ fn main() {
     let port = free_port();
     let base = format!("http://127.0.0.1:{port}");
 
-    let injected = format!("window.__MUSIC_CLUSTER_API_BASE__ = {base:?};");
+    let injected = format!("window.__CRATEWISE_API_BASE__ = {base:?};");
 
     tauri::Builder::default()
         .manage(ApiProcess::default())
@@ -91,7 +91,7 @@ fn main() {
 fn start_api(app: &tauri::App, port: u16) -> Result<(), Box<dyn std::error::Error>> {
     let linux_package = std::env::current_exe()?
         .parent()
-        .map(|bin| bin.join("../libexec/music-cluster").join(SIDECAR));
+        .map(|bin| bin.join("../libexec/cratewise").join(SIDECAR));
     let dev_build =
         cfg!(debug_assertions).then(|| Path::new(env!("CARGO_MANIFEST_DIR")).join(SIDECAR));
     let program = [

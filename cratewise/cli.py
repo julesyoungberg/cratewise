@@ -1,4 +1,4 @@
-"""Command-line interface for music-cluster: the `cratewise` command.
+"""Command-line interface for Cratewise: the `cratewise` command.
 
 The workflow, in the order you would actually use it:
 
@@ -1494,7 +1494,7 @@ def eval_group():
 @click.argument(
     "dataset", type=click.Choice(["fma-small", "fma-medium", "giantsteps-key", "giantsteps-tempo"])
 )
-@click.option("--data-dir", default=None, help="Where datasets live (~/.music-cluster-eval/data)")
+@click.option("--data-dir", default=None, help="Where datasets live (~/.cratewise-eval/data)")
 def eval_download(dataset, data_dir):
     """Fetch a public dataset into the eval data directory (never your library)."""
     from .eval import download
@@ -1516,7 +1516,7 @@ def eval_download(dataset, data_dir):
 )
 @click.option("--all", "run_all", is_flag=True, help="Every suite whose data is present")
 @click.option("--folders", default=None, help="Also simulate sorting into this folder tree")
-@click.option("--data-dir", default=None, help="Where datasets live (~/.music-cluster-eval/data)")
+@click.option("--data-dir", default=None, help="Where datasets live (~/.cratewise-eval/data)")
 @click.option(
     "--trials", default=50, show_default=True, help="Simulated libraries per sorting suite"
 )

@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from music_cluster.extractor import FeatureExtractor
-from music_cluster.features import build_layout, describe_vector
-from music_cluster.metadata import read_metadata
+from cratewise.extractor import FeatureExtractor
+from cratewise.features import build_layout, describe_vector
+from cratewise.metadata import read_metadata
 
 
 soundfile = pytest.importorskip("soundfile")

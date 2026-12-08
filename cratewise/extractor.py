@@ -1,6 +1,6 @@
 """Audio feature extraction.
 
-Produces the fixed-length vector described by :mod:`music_cluster.features`.
+Produces the fixed-length vector described by :mod:`cratewise.features`.
 The block order here and the layout there must stay in sync.
 
 Two profiles are supported. ``music`` analyses a representative excerpt from

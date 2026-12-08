@@ -6,7 +6,7 @@ parts of that vector, so the layout is declared here once and derived from the
 extractor settings rather than hard-coded at each call site.
 
 The layout also depends on the collection's audio profile (see
-:mod:`music_cluster.profiles`): the ``sample`` profile appends a block of
+:mod:`cratewise.profiles`): the ``sample`` profile appends a block of
 one-shot descriptors — envelope shape, spectral balance, pitch — that would be
 meaningless averaged over a five-minute track.
 """

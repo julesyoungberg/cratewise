@@ -6,8 +6,8 @@ import sys
 import numpy as np
 import pytest
 
-from music_cluster import groups as groups_mod
-from music_cluster import library, organizer, sorting
+from cratewise import groups as groups_mod
+from cratewise import library, organizer, sorting
 from tests.conftest import FEATURE_DIM, make_vector
 
 
@@ -382,7 +382,7 @@ def test_a_track_far_from_every_group_is_reported_as_unmatched(
     result = sorting.create_session(db, config, collection_row, [str(folder)], workers=1)
 
     # Forcing an outlier into the least-bad group would be worse than saying so.
-    from music_cluster.sorter import STATUS_UNMATCHED
+    from cratewise.sorter import STATUS_UNMATCHED
 
     assert result["summary"].get(STATUS_UNMATCHED) == 1
 

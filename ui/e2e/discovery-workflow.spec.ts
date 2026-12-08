@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const uiDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(uiDir, '..', '..');
-const workspace = process.env.MUSIC_CLUSTER_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
+const workspace = process.env.CRATEWISE_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
 const pile = path.join(workspace, 'music', 'DJ');
 const apiBase = process.env.E2E_API_BASE ?? 'http://127.0.0.1:8123';
 

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const uiDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(uiDir, '..', '..');
-const workspace = process.env.MUSIC_CLUSTER_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
+const workspace = process.env.CRATEWISE_E2E_WORKSPACE ?? path.join(repoRoot, '.e2e-workspace');
 const newMusic = path.join(workspace, 'music', 'NewMusic');
 
 /** Start a sort session over the seeded folder of new music. */

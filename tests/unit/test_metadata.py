@@ -2,7 +2,7 @@
 
 import pytest
 
-from music_cluster import metadata
+from cratewise import metadata
 
 
 class FakeTags:

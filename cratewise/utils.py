@@ -1,4 +1,4 @@
-"""Utility functions for music-cluster."""
+"""Utility functions for Cratewise."""
 
 import hashlib
 import os

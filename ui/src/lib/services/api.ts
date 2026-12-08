@@ -24,7 +24,7 @@ import type {
 declare global {
   interface Window {
     /** Injected by the desktop shell, which starts the API on a free port. */
-    __MUSIC_CLUSTER_API_BASE__?: string;
+    __CRATEWISE_API_BASE__?: string;
   }
 }
 
@@ -37,7 +37,7 @@ declare global {
  * A dev build falls back to the Vite variable, then to the documented default.
  */
 export const API_BASE =
-  (typeof window !== 'undefined' ? window.__MUSIC_CLUSTER_API_BASE__ : undefined) ??
+  (typeof window !== 'undefined' ? window.__CRATEWISE_API_BASE__ : undefined) ??
   (import.meta.env.VITE_API_BASE as string | undefined) ??
   'http://127.0.0.1:8000';
 

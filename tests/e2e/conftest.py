@@ -34,9 +34,9 @@ def workspace(tmp_path, library_root, monkeypatch) -> Path:
     workspace.mkdir()
     shutil.copytree(library_root, workspace / "music")
 
-    monkeypatch.setenv("MUSIC_CLUSTER_DB", str(workspace / "library.db"))
-    monkeypatch.setenv("MUSIC_CLUSTER_CONFIG", str(workspace / "config.yaml"))
-    monkeypatch.setenv("MUSIC_CLUSTER_CACHE", str(workspace / "cache"))
+    monkeypatch.setenv("CRATEWISE_DB", str(workspace / "library.db"))
+    monkeypatch.setenv("CRATEWISE_CONFIG", str(workspace / "config.yaml"))
+    monkeypatch.setenv("CRATEWISE_CACHE", str(workspace / "cache"))
     monkeypatch.setenv("HOME", str(workspace))
 
     return workspace
@@ -64,7 +64,7 @@ def cli_runner():
 
 def run_cli(runner, *args, input_text=None, expect_success=True):
     """Invoke the CLI the way a user would, and fail loudly on an unexpected error."""
-    from music_cluster.cli import cli
+    from cratewise.cli import cli
 
     result = runner.invoke(cli, list(args), input=input_text, catch_exceptions=False)
     if expect_success and result.exit_code != 0:

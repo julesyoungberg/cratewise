@@ -3,7 +3,7 @@ name: Evaluation
 on:
   pull_request:
     paths:
-      - 'music_cluster/**'
+      - 'cratewise/**'
       - 'eval/baselines/**'
       - '.github/workflows/eval.yml'
   schedule:
@@ -102,7 +102,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/cache/restore@v4
         with:
-          path: ~/.music-cluster-eval
+          path: ~/.cratewise-eval
           key: eval-data-${{ steps.suites.outputs.key }}-${{ steps.suites.outputs.embedding }}-${{ github.run_id }}
           restore-keys: |
             eval-data-${{ steps.suites.outputs.key }}-${{ steps.suites.outputs.embedding }}-
@@ -146,7 +146,7 @@ jobs:
         if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/cache/save@v4
         with:
-          path: ~/.music-cluster-eval
+          path: ~/.cratewise-eval
           key: eval-data-${{ steps.suites.outputs.key }}-${{ steps.suites.outputs.embedding }}-${{ github.run_id }}
 
       - name: Summary

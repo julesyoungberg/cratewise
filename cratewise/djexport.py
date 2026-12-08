@@ -12,11 +12,11 @@ Each group becomes a playlist in a file the DJ app imports:
 
 Exporting only writes these new files. It never touches the music itself, so
 re-running an export is how a DJ app is kept in sync with the groups. Every
-export file is marked as music-cluster's, and an export refuses to replace a
-file of the same name that music-cluster did not write.
+export file is marked as Cratewise's, and an export refuses to replace a
+file of the same name that Cratewise did not write.
 
 Metadata the user wrote into a file (title, artist, genre, BPM, key) wins over
-what music-cluster measured: the measurement only fills the gaps.
+what Cratewise measured: the measurement only fills the gaps.
 """
 
 import functools
@@ -31,7 +31,7 @@ from xml.etree import ElementTree as ET
 
 from . import __version__
 from .database import Database
-from .organizer import EXPORT_MARKER, _safe_filename, write_playlist
+from .organizer import EXPORT_MARKER, OLD_EXPORT_MARKER, _safe_filename, write_playlist
 
 
 FORMATS = ("m3u8", "m3u", "rekordbox", "traktor")
@@ -50,13 +50,13 @@ Playlist = Tuple[str, List[Dict[str, Any]]]
 
 
 class ExportConflict(FileExistsError):
-    """The export would replace files music-cluster did not write."""
+    """The export would replace files Cratewise did not write."""
 
     def __init__(self, paths: Sequence[str]):
         self.paths = list(paths)
         listed = ", ".join(self.paths[:5]) + (" ..." if len(self.paths) > 5 else "")
         super().__init__(
-            f"Not replacing {len(self.paths)} file(s) that music-cluster did not write: "
+            f"Not replacing {len(self.paths)} file(s) that Cratewise did not write: "
             f"{listed}. Choose another folder, or move those files first."
         )
 
@@ -86,7 +86,7 @@ def export_collection(
             write_playlist(path, tracks, relative_paths=relative_paths, header=name)
         return targets
 
-    stem = _safe_filename(f"music-cluster - {collection['name']}")
+    stem = _safe_filename(f"Cratewise - {collection['name']}")
     if fmt == "rekordbox":
         path = os.path.join(output_dir, f"{stem}.xml")
         tree = build_rekordbox_xml(playlists, folder_name=collection["name"])
@@ -149,7 +149,7 @@ def _playlist_paths(output_dir: str, names: Sequence[str], fmt: str) -> List[str
 
 
 def _refuse_foreign_files(paths: Sequence[str]) -> None:
-    """Raise if any path exists and is not an earlier music-cluster export."""
+    """Raise if any path exists and is not an earlier Cratewise export."""
     foreign = [path for path in paths if os.path.lexists(path) and not _is_our_export(path)]
     if foreign:
         raise ExportConflict(foreign)
@@ -158,7 +158,8 @@ def _refuse_foreign_files(paths: Sequence[str]) -> None:
 def _is_our_export(path: str) -> bool:
     try:
         with open(path, "rb") as handle:
-            return EXPORT_MARKER.encode() in handle.read(4096)
+            head = handle.read(4096)
+        return EXPORT_MARKER.encode() in head or OLD_EXPORT_MARKER.encode() in head
     except OSError:
         return False
 
@@ -206,7 +207,7 @@ def short_key(key: Optional[str]) -> Optional[str]:
 def build_rekordbox_xml(playlists: Sequence[Playlist], folder_name: str) -> ET.ElementTree:
     """A rekordbox.xml with every playlist inside one folder named ``folder_name``."""
     root = ET.Element("DJ_PLAYLISTS", Version="1.0.0")
-    ET.SubElement(root, "PRODUCT", Name="music-cluster", Version=__version__, Company="")
+    ET.SubElement(root, "PRODUCT", Name="Cratewise", Version=__version__, Company="")
 
     tracks = unique_tracks(playlists)
     collection = ET.SubElement(root, "COLLECTION", Entries=str(len(tracks)))

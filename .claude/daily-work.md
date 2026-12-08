@@ -386,3 +386,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. README led by the CLI with real names from Jules's library (needs the Mac).
 - Budget: at the minimum of 30; stays 30.
 - Questions for Jules: make AST the default for music collections? Plus the Dec 2 ones (pause card, merge #66 and #67, Cratewise rename).
+
+### 2026-12-06
+
+- Minutes: ~25 of 30 active. Subagents: 1 (reviewer).
+- State: main green at af3237d (#68, AST default). No open PRs or issues.
+- Shipped: Settings now says when the sorter falls back to the hand-made features because PyTorch is missing (a #68 follow-up). New route `GET /api/feature-set` returns the configured and the in-use feature set. PR linked in the thread.
+- Next:
+  1. Retune auto-accept thresholds for AST (calibration error 0.12 vs 0.06 on Jules's crates): dispatch eval.yml sorting-fma with `embedding: ast` on a branch and compare cut-offs.
+  2. Try the AST desktop build on Jules's Mac (size, startup, Settings switch).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: stays 30.
+- Questions for Jules: rename the app, desktop shell and README prose to Cratewise?

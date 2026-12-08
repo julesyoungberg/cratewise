@@ -114,6 +114,7 @@ export const api = {
   getConfig: () => get<Record<string, any>>('/api/config'),
   updateConfig: (values: Record<string, unknown>) =>
     put<Record<string, any>>('/api/config', { values }),
+  getFeatureSet: () => get<{ configured: string; in_use: string }>('/api/feature-set'),
 
   // Tasks
   task: (id: string) => get<TaskStatus>(`/api/tasks/${id}`),

@@ -29,8 +29,19 @@ SIDECAR = ROOT / "src-tauri" / "sidecar"
 NAME = "music-cluster-api"
 
 # librosa, numba and scikit-learn all resolve parts of themselves at runtime,
-# so PyInstaller's static analysis alone leaves the binary broken.
-COLLECT_ALL = ["librosa", "soundfile", "soxr", "numba", "llvmlite", "lazy_loader", "sklearn"]
+# so PyInstaller's static analysis alone leaves the binary broken. transformers 5
+# imports kernels, which reads a JSON file shipped beside its code (absent on the
+# Intel Mac pin, where collecting it is only a warning).
+COLLECT_ALL = [
+    "librosa",
+    "soundfile",
+    "soxr",
+    "numba",
+    "llvmlite",
+    "lazy_loader",
+    "sklearn",
+    "kernels",
+]
 HIDDEN_IMPORTS = [
     "music_cluster.api",
     "music_cluster.server",

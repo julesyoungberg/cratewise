@@ -239,6 +239,21 @@ def test_config_updates_persist(client):
     assert client.get("/api/config").json()["sorting"]["auto_accept_confidence"] == 0.85
 
 
+def test_feature_set_reports_the_hand_fallback_without_pytorch(client):
+    # PyTorch is stubbed out (tests/conftest.py), so the AST default falls back.
+    assert client.get("/api/feature-set").json() == {"configured": "ast", "in_use": "hand"}
+
+    client.put("/api/config", json={"values": {"sorting.feature_set": "hand"}})
+    assert client.get("/api/feature-set").json() == {"configured": "hand", "in_use": "hand"}
+
+
+def test_feature_set_rejects_an_unknown_name(client):
+    client.put("/api/config", json={"values": {"sorting.feature_set": "typo"}})
+    response = client.get("/api/feature-set")
+    assert response.status_code == 422
+    assert "typo" in response.json()["detail"]
+
+
 # ----------------------------------------------------------------------
 # Audio profiles
 # ----------------------------------------------------------------------

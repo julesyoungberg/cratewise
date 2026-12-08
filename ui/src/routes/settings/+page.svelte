@@ -7,6 +7,7 @@
   import { applyTheme, storedTheme, type Theme } from '$lib/theme';
 
   let config = $state<Record<string, any> | null>(null);
+  let featureSet = $state<{ configured: string; in_use: string } | null>(null);
   let loading = $state(true);
   let error = $state('');
   let saving = $state(false);
@@ -17,10 +18,20 @@
     error = '';
     try {
       config = await api.getConfig();
+      void loadFeatureSet();
     } catch (err) {
       error = err instanceof ApiError ? err.message : String(err);
     } finally {
       loading = false;
+    }
+  }
+
+  // Kept apart from load() so a bad feature set name can't hide the page where it gets fixed.
+  async function loadFeatureSet() {
+    try {
+      featureSet = await api.getFeatureSet();
+    } catch {
+      featureSet = null;
     }
   }
 
@@ -37,6 +48,7 @@
     saving = true;
     try {
       config = await api.updateConfig(values);
+      void loadFeatureSet();
       notifySuccess('Settings saved', 'Re-fit your collection for scoring changes to take effect.');
     } catch (err) {
       notifyError('Could not save', err instanceof ApiError ? err.message : String(err));
@@ -179,6 +191,13 @@
             45% for the hand-made features. It downloads a 350 MB model the first time and takes a
             few seconds per track. Music collections only; fit again after switching.
           </p>
+          {#if featureSet && featureSet.in_use !== featureSet.configured}
+            <p class="mt-1 text-xs text-amber-700 dark:text-amber-400" role="status">
+              The AST network needs PyTorch and transformers, which are not installed, so the sorter
+              is using the hand-made features. Install them with
+              <code>pip install "cratewise[ast]"</code>.
+            </p>
+          {/if}
         </div>
 
         {#each sortingFields as field}

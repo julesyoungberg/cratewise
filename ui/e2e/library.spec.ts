@@ -201,6 +201,11 @@ test.describe('settings', () => {
       await expect(page.getByText('Settings saved')).toBeVisible();
       await page.reload();
       await expect(ast).toHaveAttribute('aria-pressed', 'true');
+      // CI has no PyTorch, so AST falls back; a dev machine with it shows no note.
+      const featureSet = await (await page.request.get(`${apiBase}/api/feature-set`)).json();
+      const note = page.getByText('so the sorter is using the hand-made features');
+      if (featureSet.in_use === featureSet.configured) await expect(note).toBeHidden();
+      else await expect(note).toBeVisible();
     } finally {
       // Later specs sort on the seeded library, which has no AST embeddings.
       await page.request.put(`${apiBase}/api/config`, {

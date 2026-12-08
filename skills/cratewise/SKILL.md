@@ -102,9 +102,9 @@ printf 'l\n3\nq\n' | cratewise review 4 # choose group ID 3 (IDs from `cratewise
 Answering only records a decision in cratewise's database; nothing is filed
 until `apply`. A blank line counts as choosing suggestion 1, so always send an
 explicit answer. Show the person each track with its suggestions and
-confidence, and record what they choose. If they want you to decide, say which tracks you filed and how
-sure cratewise was. When the person is at a terminal, they can also run
-`cratewise review 4` themselves.
+confidence, and record what they choose. If they want you to decide, say which
+group you chose for each track and how sure cratewise was. When the person is
+at a terminal, they can also run `cratewise review 4` themselves.
 
 ### 4. Show the plan
 

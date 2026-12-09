@@ -410,3 +410,16 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. AST lets more "belongs nowhere" tracks through auto-accept (14.8% vs 5.3% on FMA); novelty is still at chance with no lead to try.
 - Budget: stays 30.
 - Questions for Jules: merge #69? Rename the app, desktop shell and README prose to Cratewise? Want a stricter auto-accept (0.9: 92% precise, 6% coverage on FMA)?
+
+### 2026-12-08
+
+- Minutes: ~10 of 30 active. Subagents: 0.
+- State: main green on every workflow at 66d63ed (#75, links to the renamed repo). No open PRs or issues. Today #69 to #75 merged: AST fallback note, threshold doc, agent skill, GPL-3.0, the Cratewise rename and repo links.
+- Checked the PyPI release is ready after the rename: `python -m build` and `twine check --strict` pass; the 2.0.0 wheel installs in a clean Python 3.12 venv and both `cratewise --version` and `music-cluster --version` print 2.0.0.
+- Nothing shipped: the release and the remaining roadmap need Jules or the Mac.
+- Next:
+  1. PyPI release (Jules): pending publisher for `cratewise` on PyPI (repo `julesyoungberg/cratewise`, workflow `publish.yml`, environment `pypi`), the `pypi` GitHub environment, then tag v2.0.0 and publish the draft release. Steps in docs/publishing.md. After the upload: README install from PyPI, drop the GitHub fallback in skills/cratewise/SKILL.md.
+  2. Try the AST desktop build on Jules's Mac (size, startup, Settings switch).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: stays 30 (Dec 6 and 7 used most of it).
+- Questions for Jules: ready to do the PyPI setup and tag v2.0.0? Want a stricter auto-accept for AST (0.9)?

@@ -423,3 +423,16 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: stays 30 (Dec 6 and 7 used most of it).
 - Questions for Jules: ready to do the PyPI setup and tag v2.0.0? Want a stricter auto-accept for AST (0.9)?
+
+### 2026-12-10
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). No open PRs or issues. No release tag yet and `cratewise` is not on PyPI (404).
+- Checked the docs for leftover `music-cluster` names after the rename: the ones left are the intended fallbacks (old data folder, old env vars, old pip package name).
+- Nothing shipped: the remaining roadmap needs Jules or the Mac.
+- Next:
+  1. PyPI release (Jules): pending publisher for `cratewise` (repo `julesyoungberg/cratewise`, workflow `publish.yml`, environment `pypi`), the `pypi` GitHub environment, then tag v2.0.0. Steps in docs/publishing.md. Then README install from PyPI and drop the GitHub fallback in skills/cratewise/SKILL.md.
+  2. Try the AST desktop build on Jules's Mac (size, startup, Settings switch).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: stays 30 (Dec 6 and 7 used most of it).
+- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)?

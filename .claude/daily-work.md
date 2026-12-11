@@ -436,3 +436,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: stays 30 (Dec 6 and 7 used most of it).
 - Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)?
+
+### 2026-12-11
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). PR #77 (Dec 10 log) is green and still open; this entry is stacked on it. No open issues. No release tag and `cratewise` is still not on PyPI (404).
+- Nothing shipped: every remaining item needs Jules or the Mac. The Mac serves Remote Control, but no folder is approved for this run, so starting it would wait on an approval prompt.
+- Next:
+  1. PyPI release (Jules): pending publisher for `cratewise` (repo `julesyoungberg/cratewise`, workflow `publish.yml`, environment `pypi`), the `pypi` GitHub environment, then tag v2.0.0. Steps in docs/publishing.md.
+  2. Try the AST desktop build on Jules's Mac (size, startup, Settings switch).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: at the minimum of 30; stays 30.
+- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Pause the daily run until then?

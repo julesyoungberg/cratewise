@@ -436,3 +436,16 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: stays 30 (Dec 6 and 7 used most of it).
 - Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)?
+
+### 2026-12-12
+
+- Minutes: ~10 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). Only open PR is #77 (Dec 10 log); this entry is stacked on it. No tag yet and `cratewise` is not on PyPI (404).
+- Started next item 2 on Jules's Mac through Remote Control: download the macOS installer from Actions run 48234780549 (main d282e07), measure dmg and .app size, run `scripts/build_sidecar.py --smoke-test` on the bundled sidecar twice (cold and warm model cache), time until `GET /api/feature-set` answers, check for leftover `_MEI*` temp folders and signing. Read-only for Jules's library; all in a temp dir. The Mac had not picked it up by the end of the run, so no numbers yet.
+- Nothing shipped.
+- Next:
+  1. Read the Mac build check results when the Mac wakes; file any problem it finds.
+  2. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: Dec 8, 10 and 12 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)?

@@ -455,3 +455,16 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   2. Questions below on signing and first-run download; CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: Dec 8, 10 and 12 all used under half; already at the minimum of 30, so it stays 30.
 - Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)? Sign and notarise the Mac app (needs an Apple Developer account; INSTALL.md already explains right-click Open)? Should the app show progress or a note while it downloads the AST model on first use?
+
+### 2026-12-13
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). PRs #77 (Dec 10 log) and #78 (Dec 12 log and INSTALL.md first-run note) are green on every check and wait on Jules's merge. This entry is stacked on #78 and pushed without a PR. No tag yet; `cratewise` not on PyPI.
+- Checked the `music_cluster` code-signing name the Dec 12 run saw: it comes from the Cargo package name and bundle id, which keep the old name on purpose (lockfile, app data). Not a fix target.
+- Nothing shipped: the remaining roadmap needs Jules or the Mac.
+- Next:
+  1. Merge #77 and #78 (Jules).
+  2. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: Dec 10, 12 and 13 all under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: the Dec 12 ones (PyPI tag, stricter 0.9 auto-accept, Mac signing, first-run download note in the app). Pause this daily run until one is answered?

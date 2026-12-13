@@ -449,9 +449,9 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   - Unsigned: ad-hoc signature, `spctl` rejects it, so Gatekeeper blocks it on other Macs until right-click Open. Code-signing identifier is still `music_cluster`.
   - Model weights go to the Hugging Face cache (`~/.cache/huggingface`), not `CRATEWISE_CACHE`, so the first AST sort on a new Mac waits for a 343 MB download.
   - Not checked: the app window itself (only the sidecar).
-- Nothing shipped besides this log.
+- Shipped: INSTALL.md now says the first analysis downloads the AST model into the Hugging Face cache.
 - Next:
   1. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md).
   2. Questions below on signing and first-run download; CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: Dec 8, 10 and 12 all used under half; already at the minimum of 30, so it stays 30.
-- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)? Sign and notarise the Mac app (needs an Apple Developer account), or document the right-click Open step? Should the app show progress or a note while it downloads the AST model on first use?
+- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)? Sign and notarise the Mac app (needs an Apple Developer account; INSTALL.md already explains right-click Open)? Should the app show progress or a note while it downloads the AST model on first use?

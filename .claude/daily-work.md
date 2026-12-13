@@ -439,13 +439,19 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 
 ### 2026-12-12
 
-- Minutes: ~10 of 30 active. Subagents: 0.
+- Minutes: ~15 of 30 active. Subagents: 0. Plus a Remote Control session on Jules's Mac (mostly waiting on downloads).
 - State: main green on every check at d282e07 (#76). Only open PR is #77 (Dec 10 log); this entry is stacked on it. No tag yet and `cratewise` is not on PyPI (404).
-- Started next item 2 on Jules's Mac through Remote Control: download the macOS installer from Actions run 48234780549 (main d282e07), measure dmg and .app size, run `scripts/build_sidecar.py --smoke-test` on the bundled sidecar twice (cold and warm model cache), time until `GET /api/feature-set` answers, check for leftover `_MEI*` temp folders and signing. Read-only for Jules's library; all in a temp dir. The Mac had not picked it up by the end of the run, so no numbers yet.
-- Nothing shipped.
+- Checked the CI macOS build (Actions run 48234780549, main d282e07) on Jules's Mac (arm64, macOS 26.6.2), all in a temp dir, nothing in Jules's library touched:
+  - Sizes: dmg 434 MB; Cratewise.app 1.3 GB, almost all of it the sidecar folder (the `cratewise-api` executable is 90 MB).
+  - `scripts/build_sidecar.py --smoke-test` on the bundled sidecar: pass cold (17m32s, nearly all the 343 MB AST model download on a ~120 KB/s link; `/api/info` up in 10 s) and warm (7.4 s; up in 1 s).
+  - Manual start with an AST config: `GET /api/feature-set` answered in 1.5 s with `{"configured":"ast","in_use":"ast"}`; no process left after kill.
+  - No `_MEI*` temp folders left behind (onedir sidecar works as intended).
+  - Unsigned: ad-hoc signature, `spctl` rejects it, so Gatekeeper blocks it on other Macs until right-click Open. Code-signing identifier is still `music_cluster`.
+  - Model weights go to the Hugging Face cache (`~/.cache/huggingface`), not `CRATEWISE_CACHE`, so the first AST sort on a new Mac waits for a 343 MB download.
+  - Not checked: the app window itself (only the sidecar).
+- Nothing shipped besides this log.
 - Next:
-  1. Read the Mac build check results when the Mac wakes; file any problem it finds.
-  2. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md).
-  3. CLI-first README with real names from Jules's library (needs the Mac).
+  1. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md).
+  2. Questions below on signing and first-run download; CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: Dec 8, 10 and 12 all used under half; already at the minimum of 30, so it stays 30.
-- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)?
+- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)? Sign and notarise the Mac app (needs an Apple Developer account), or document the right-click Open step? Should the app show progress or a note while it downloads the AST model on first use?

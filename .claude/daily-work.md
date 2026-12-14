@@ -455,3 +455,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   2. Questions below on signing and first-run download; CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: Dec 8, 10 and 12 all used under half; already at the minimum of 30, so it stays 30.
 - Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)? Sign and notarise the Mac app (needs an Apple Developer account; INSTALL.md already explains right-click Open)? Should the app show progress or a note while it downloads the AST model on first use?
+
+### 2026-12-14
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). Open PRs are #77 (Dec 10 log) and #78 (Dec 12 log and INSTALL.md note), both green; this entry is stacked on #78, so merging it supersedes both. No open issues. The knowledge graph already reflects the `cratewise/` package rename.
+- Nothing shipped: every remaining item needs Jules or the Mac.
+- Next:
+  1. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md). Then README install from PyPI and drop the GitHub fallback in skills/cratewise/SKILL.md.
+  2. Open the desktop app window on Jules's Mac (only the sidecar was checked on Dec 12).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: Dec 10, 12 and 14 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: same as Dec 12 (PyPI setup and tag, stricter AST auto-accept, Mac signing, first-run model download note).

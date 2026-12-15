@@ -423,3 +423,56 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: stays 30 (Dec 6 and 7 used most of it).
 - Questions for Jules: ready to do the PyPI setup and tag v2.0.0? Want a stricter auto-accept for AST (0.9)?
+
+### 2026-12-10
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). No open PRs or issues. No release tag yet and `cratewise` is not on PyPI (404).
+- Checked the docs for leftover `music-cluster` names after the rename: the ones left are the intended fallbacks (old data folder, old env vars, old pip package name).
+- Nothing shipped: the remaining roadmap needs Jules or the Mac.
+- Next:
+  1. PyPI release (Jules): pending publisher for `cratewise` (repo `julesyoungberg/cratewise`, workflow `publish.yml`, environment `pypi`), the `pypi` GitHub environment, then tag v2.0.0. Steps in docs/publishing.md. Then README install from PyPI and drop the GitHub fallback in skills/cratewise/SKILL.md.
+  2. Try the AST desktop build on Jules's Mac (size, startup, Settings switch).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: stays 30 (Dec 6 and 7 used most of it).
+- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)?
+
+### 2026-12-12
+
+- Minutes: ~15 of 30 active. Subagents: 0. Plus a Remote Control session on Jules's Mac (mostly waiting on downloads).
+- State: main green on every check at d282e07 (#76). Only open PR is #77 (Dec 10 log); this entry is stacked on it. No tag yet and `cratewise` is not on PyPI (404).
+- Checked the CI macOS build (Actions run 48234780549, main d282e07) on Jules's Mac (arm64, macOS 26.6.2), all in a temp dir, nothing in Jules's library touched:
+  - Sizes: dmg 434 MB; Cratewise.app 1.3 GB, almost all of it the sidecar folder (the `cratewise-api` executable is 90 MB).
+  - `scripts/build_sidecar.py --smoke-test` on the bundled sidecar: pass cold (17m32s, nearly all the 343 MB AST model download on a ~120 KB/s link; `/api/info` up in 10 s) and warm (7.4 s; up in 1 s).
+  - Manual start with an AST config: `GET /api/feature-set` answered in 1.5 s with `{"configured":"ast","in_use":"ast"}`; no process left after kill.
+  - No `_MEI*` temp folders left behind (onedir sidecar works as intended).
+  - Unsigned: ad-hoc signature, `spctl` rejects it, so Gatekeeper blocks it on other Macs until right-click Open. Code-signing identifier is still `music_cluster`.
+  - Model weights go to the Hugging Face cache (`~/.cache/huggingface`), not `CRATEWISE_CACHE`, so the first AST sort on a new Mac waits for a 343 MB download.
+  - Not checked: the app window itself (only the sidecar).
+- Shipped: INSTALL.md now says the first analysis downloads the AST model into the Hugging Face cache.
+- Next:
+  1. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md).
+  2. Questions below on signing and first-run download; CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: Dec 8, 10 and 12 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: ready for the PyPI setup and the v2.0.0 tag? Want a stricter auto-accept for AST (0.9)? Sign and notarise the Mac app (needs an Apple Developer account; INSTALL.md already explains right-click Open)? Should the app show progress or a note while it downloads the AST model on first use?
+
+### 2026-12-14
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). Open PRs are #77 (Dec 10 log) and #78 (Dec 12 log and INSTALL.md note), both green; this entry is stacked on #78, so merging it supersedes both. No open issues. The knowledge graph already reflects the `cratewise/` package rename.
+- Nothing shipped: every remaining item needs Jules or the Mac.
+- Next:
+  1. PyPI release (Jules): pending publisher, `pypi` environment, tag v2.0.0 (docs/publishing.md). Then README install from PyPI and drop the GitHub fallback in skills/cratewise/SKILL.md.
+  2. Open the desktop app window on Jules's Mac (only the sidecar was checked on Dec 12).
+  3. CLI-first README with real names from Jules's library (needs the Mac).
+- Budget: Dec 10, 12 and 14 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: same as Dec 12 (PyPI setup and tag, stricter AST auto-accept, Mac signing, first-run model download note).
+
+### 2026-12-15
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). Open PRs #77, #78 and #79 are the Dec 10, 12 and 14 logs, all green and stacked; this entry is stacked on #79, so merging it supersedes all three. No open issues.
+- Nothing shipped: every remaining item needs Jules or the Mac.
+- Next: same as Dec 14 (PyPI setup and v2.0.0 tag; open the desktop app window on Jules's Mac; CLI-first README with real names from Jules's library).
+- Budget: Dec 12, 14 and 15 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: same as Dec 12. Also: the desktop bundle identifier is still `com.musiccluster.app` (src-tauri/tauri.conf.json); rename it to Cratewise? Changing it moves where the desktop app keeps its settings, so it needs a migration and Jules's call.

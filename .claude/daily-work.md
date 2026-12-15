@@ -467,3 +467,12 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: Dec 10, 12 and 14 all used under half; already at the minimum of 30, so it stays 30.
 - Questions for Jules: same as Dec 12 (PyPI setup and tag, stricter AST auto-accept, Mac signing, first-run model download note).
+
+### 2026-12-15
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). Open PRs #77, #78 and #79 are the Dec 10, 12 and 14 logs, all green and stacked; this entry is stacked on #79, so merging it supersedes all three. No open issues.
+- Nothing shipped: every remaining item needs Jules or the Mac.
+- Next: same as Dec 14 (PyPI setup and v2.0.0 tag; open the desktop app window on Jules's Mac; CLI-first README with real names from Jules's library).
+- Budget: Dec 12, 14 and 15 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: same as Dec 12. Also: the desktop bundle identifier is still `com.musiccluster.app` (src-tauri/tauri.conf.json); rename it to Cratewise? Changing it moves where the desktop app keeps its settings, so it needs a migration and Jules's call.

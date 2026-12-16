@@ -476,3 +476,13 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 - Next: same as Dec 14 (PyPI setup and v2.0.0 tag; open the desktop app window on Jules's Mac; CLI-first README with real names from Jules's library).
 - Budget: Dec 12, 14 and 15 all used under half; already at the minimum of 30, so it stays 30.
 - Questions for Jules: same as Dec 12. Also: the desktop bundle identifier is still `com.musiccluster.app` (src-tauri/tauri.conf.json); rename it to Cratewise? Changing it moves where the desktop app keeps its settings, so it needs a migration and Jules's call.
+
+### 2026-12-16
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green on every check at d282e07 (#76). Open PRs #77 to #80 are the Dec 10 to 15 logs, all green and stacked; this entry is stacked on #80, so merging it supersedes all four. No open issues.
+- Checked for leftover old names: the Rust crate is still `music-cluster` (src-tauri/Cargo.toml), which is where the Mac app's signing identifier `music_cluster` comes from. Left alone: renaming it changes Cargo.lock and belongs with the bundle identifier question below.
+- Nothing shipped: every remaining item needs Jules or the Mac.
+- Next: same as Dec 14 (PyPI setup and v2.0.0 tag; open the desktop app window on Jules's Mac; CLI-first README with real names from Jules's library).
+- Budget: Dec 14, 15 and 16 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: same as Dec 15 (PyPI setup and tag, stricter AST auto-accept, Mac signing, first-run model download note, rename the desktop bundle identifier and crate to Cratewise). Also: merge the stacked log PRs (merging the newest closes the rest), or pause the daily run until one of these is answered.

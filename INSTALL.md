@@ -17,6 +17,11 @@ FFmpeg.
 The builds are unsigned, so the first launch needs a right-click → Open on
 macOS, or "More info → Run anyway" on Windows.
 
+The first music analysis on a new machine downloads the AST model (about 350 MB)
+into the Hugging Face cache (`~/.cache/huggingface/hub`, or `$HF_HOME/hub` if
+`HF_HOME` is set), so
+it can take a while on a slow connection. Later runs load it from there.
+
 Everything below is for running from source or working on the project.
 
 ## Prerequisites

@@ -480,9 +480,10 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 ### 2026-12-16
 
 - Minutes: ~5 of 30 active. Subagents: 0.
-- State: main green on every check at d282e07 (#76). Open PRs #77 to #80 are the Dec 10 to 15 logs, all green and stacked; this entry is stacked on #80, so merging it supersedes all four. No open issues.
+- State: main green on every check at d282e07 (#76). Open PRs #77 to #80 are the Dec 10 to 15 logs, all green. Each branch holds the commits of the one before, and this one is built on #80, so it contains all four; after squash-merging it, close #77 to #80 by hand (they all target main and would conflict). No open issues.
+- Correction to Dec 14: the knowledge graph (graphify-out/graph.json) still has the old `music-cluster` package node; `graphify update .` has not been run since the package rename.
 - Checked for leftover old names: the Rust crate is still `music-cluster` (src-tauri/Cargo.toml), which is where the Mac app's signing identifier `music_cluster` comes from. Left alone: renaming it changes Cargo.lock and belongs with the bundle identifier question below.
 - Nothing shipped: every remaining item needs Jules or the Mac.
 - Next: same as Dec 14 (PyPI setup and v2.0.0 tag; open the desktop app window on Jules's Mac; CLI-first README with real names from Jules's library).
 - Budget: Dec 14, 15 and 16 all used under half; already at the minimum of 30, so it stays 30.
-- Questions for Jules: same as Dec 15 (PyPI setup and tag, stricter AST auto-accept, Mac signing, first-run model download note, rename the desktop bundle identifier and crate to Cratewise). Also: merge the stacked log PRs (merging the newest closes the rest), or pause the daily run until one of these is answered.
+- Questions for Jules: same as Dec 15 (PyPI setup and tag, stricter AST auto-accept, Mac signing, first-run model download note, rename the desktop bundle identifier and crate to Cratewise). Also: merge the newest log PR (then close the older ones), or pause the daily run until one of these is answered.

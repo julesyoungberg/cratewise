@@ -487,3 +487,13 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 - Next: same as Dec 14 (PyPI setup and v2.0.0 tag; open the desktop app window on Jules's Mac; CLI-first README with real names from Jules's library).
 - Budget: Dec 14, 15 and 16 all used under half; already at the minimum of 30, so it stays 30.
 - Questions for Jules: same as Dec 15 (PyPI setup and tag, stricter AST auto-accept, Mac signing, first-run model download note, rename the desktop bundle identifier and crate to Cratewise). Also: merge the newest log PR (then close the older ones), or pause the daily run until one of these is answered.
+
+### 2026-12-17
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green at d282e07 (#76). Open PRs #77 to #81 are the Dec 10 to 16 logs, each stacked on the one before. This entry is stacked on #81 and pushed without a PR, so no sixth log PR piles up. No open issues.
+- Correction to Dec 16: the graph's `music-cluster` package node comes from `src-tauri/Cargo.toml` (the Rust crate, kept on purpose), not from a stale Python package. The `cratewise/` modules are already in the graph, so no rebuild is needed.
+- Nothing shipped: every remaining item needs Jules or the Mac.
+- Next: same as Dec 14 (PyPI setup and v2.0.0 tag; open the desktop app window on Jules's Mac; CLI-first README with real names from Jules's library).
+- Budget: Dec 15, 16 and 17 all used under half; already at the minimum of 30, so it stays 30.
+- Questions for Jules: same as Dec 16.

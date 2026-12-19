@@ -106,8 +106,8 @@ cratewise undo 1                           # if you change your mind
 ```
 
 `check` re-sorts every track you already filed, with itself hidden, and reports
-how many came back to the right group. Here it is on 40 tracks from each of six
-real DJ crates:
+how many came back to the right group. Here it is on about 40 tracks from
+each of six real DJ crates:
 
 ```
 Overall accuracy: 56.9%
@@ -131,7 +131,8 @@ That says as much about your folders as about the tool: two folders that
 overlap this much are either one folder, or need clearer examples of what
 separates them.
 
-`sort` analyses the new music and saves a numbered **session**:
+`sort` analyses the new music and saves a numbered **session**. With
+`--no-review` it stops there instead of opening the review:
 
 ```
 Session 1 (NewMusic):
@@ -141,10 +142,10 @@ Next: cratewise review 1
 ```
 
 A track far from every group is reported as matching nothing rather than
-forced into the least-bad one. Tracks that score high enough are accepted
-without asking (none were in the example above). `review` then shows each
-other track's length, BPM, key and genre tag with up to five ranked groups and
-a confidence for each:
+forced into the least-bad one. With `--auto-accept`, tracks that score high
+enough are accepted without asking. `review` then shows each track's length,
+BPM, key and genre tag with up to five ranked groups and a confidence for
+each:
 
 ```
 Noer the Boy - Reject Projection   [12 left]

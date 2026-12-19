@@ -106,34 +106,60 @@ cratewise undo 1                           # if you change your mind
 ```
 
 `check` re-sorts every track you already filed, with itself hidden, and reports
-how many came back to the right group:
+how many came back to the right group. Here it is on about 40 tracks from
+each of six real DJ crates:
 
 ```
+Overall accuracy: 56.9%
+Reference tracks: 239 across 6 groups
+
 Group                             Tracks  Correct  Accuracy
-Minimal                              156       94       60%
-Tech House                           288      201       70%
-Deep House                           412      381       92%
+garage                                40       17       42%
+latinClub                             40       17       42%
+jerseyClub                            40       21       52%
+footwork                              40       23       57%
+halftime                              39       26       67%
+deepDnb                               40       32       80%
 
 Most easily confused:
-    52 tracks from 'Minimal' look like 'Tech House' (33%)
+    12 tracks from 'jerseyClub' look like 'latinClub' (30%)
+    12 tracks from 'latinClub' look like 'jerseyClub' (30%)
+     8 tracks from 'footwork' look like 'garage' (20%)
 ```
 
 That says as much about your folders as about the tool: two folders that
 overlap this much are either one folder, or need clearer examples of what
 separates them.
 
-`sort` analyses the new music and saves a numbered **session**:
+`sort` analyses the new music and saves a numbered **session**. With
+`--no-review` it stops there instead of opening the review:
 
 ```
 Session 1 (NewMusic):
-  11 to review
-  3 auto-accepted
-  1 matched nothing in this collection
+  12 to review
+
+Next: cratewise review 1
 ```
 
 A track far from every group is reported as matching nothing rather than
-forced into the least-bad one. `review` then shows each track's length, BPM,
-key and genre tag with up to five ranked groups and a confidence for each.
+forced into the least-bad one. With `--auto-accept`, tracks that score high
+enough are accepted without asking. `review` then shows each track's length,
+BPM, key and genre tag with up to five ranked groups and a confidence for
+each:
+
+```
+Noer the Boy - Reject Projection   [12 left]
+2:29  170 BPM
+
+  1.   64%  halftime
+  2.   13%  deepDnb
+  3.    8%  garage
+  4.    6%  footwork
+  5.    6%  jerseyClub
+
+  [1-5] file it   [s] skip   [l] list all groups   [q] quit
+```
+
 Press `1` to `5` to file it, `s` to skip, `l` to pick any group, `q` to stop
 and come back later.
 

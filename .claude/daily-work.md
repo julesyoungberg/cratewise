@@ -423,3 +423,19 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: stays 30 (Dec 6 and 7 used most of it).
 - Questions for Jules: ready to do the PyPI setup and tag v2.0.0? Want a stricter auto-accept for AST (0.9)?
+
+### 2026-12-19
+
+- Minutes: ~20 of 30 active. Subagents: 1 (reviewer).
+- State: main green on every check at d282e07 (#76). Log PRs #77 to #82 still open and green (Dec 10 to 18, stacked). This entry is on its own branch from main, not stacked on them. No open issues.
+- The Mac served Remote Control, so the "real names in the README" item ran: temp library, default config (AST), 40 tracks from each of deepDnb, footwork, garage, halftime, jerseyClub, latinClub, plus 12 held-out tracks (2 per folder). 3 min 7 s in all.
+  - `check`: 56.9% overall (deepDnb 80%, halftime 67%, footwork 57%, jerseyClub 52%, garage 42%, latinClub 42%); jerseyClub and latinClub swap 30% of tracks each way.
+  - `sort`: nothing auto-accepted; top suggestion right for 5 of the 12 held-out tracks.
+- Shipped: README "Using it" shows that real `check`, `sort` and `review` output instead of made-up numbers. PR linked in the thread.
+- Found: `Tudiskava.mp3` in halftime gave "Could not decode audio" though ffmpeg decodes it cleanly. Not looked into; needs the file, so the Mac.
+- Next:
+  1. Same real examples for docs/cli.md and docs/tutorial.md (still Minimal / Tech House placeholders); the output above is enough for `check`, `sort` and `review`.
+  2. Find why `Tudiskava.mp3` fails to decode (Mac).
+  3. PyPI setup and v2.0.0 tag (Jules); open the desktop app window on Jules's Mac.
+- Budget: stays 30.
+- Questions for Jules: same as Dec 18.

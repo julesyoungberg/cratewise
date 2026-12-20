@@ -357,3 +357,33 @@ class TestPruneMissing:
         library.analyze_files(db, config, paths, workers=1)
 
         assert library.prune_missing(db) == []
+
+
+class TestExtractOne:
+    """The worker's error says which step failed, so a user can tell a file
+    ffmpeg cannot read from one whose features could not be measured."""
+
+    @pytest.fixture
+    def stub_extractor(self, monkeypatch):
+        def install(audio, features):
+            class Extractor:
+                def __init__(self, **_):
+                    pass
+
+                def load(self, filepath):
+                    return audio
+
+                def extract_audio(self, y, sr, filepath=None):
+                    return features
+
+            monkeypatch.setattr(library, "FeatureExtractor", Extractor)
+
+        return install
+
+    def test_undecodable_file(self, stub_extractor):
+        stub_extractor(audio=None, features=None)
+        assert library._extract_one("x.mp3", {})["error"] == "Could not decode audio"
+
+    def test_decoded_but_not_measured(self, stub_extractor):
+        stub_extractor(audio=(np.zeros(10), 22050), features=None)
+        assert library._extract_one("x.mp3", {})["error"] == "Could not measure audio"

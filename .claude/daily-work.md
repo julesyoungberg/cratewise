@@ -423,3 +423,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. CLI-first README with real names from Jules's library (needs the Mac).
 - Budget: stays 30 (Dec 6 and 7 used most of it).
 - Questions for Jules: ready to do the PyPI setup and tag v2.0.0? Want a stricter auto-accept for AST (0.9)?
+
+### 2026-12-20
+
+- Minutes: ~20 of 30 active. Subagents: 1 (reviewer).
+- State: main green at d282e07 (#76). Open: #83 (real README output, green, waiting on Jules's merge) and the stacked log PRs #77 to #82. This branch starts from main, so its log entry will conflict with #83's on merge; keep both entries.
+- `Tudiskava.mp3` lead (from Dec 19): `analyze` reported "Could not decode audio" for any file whose decode worked but whose feature extraction failed, so the error says nothing about decoding. Shipped: the worker now says "Could not measure audio" for that case, as tagging already did. PR linked in the thread. The real cause for that file still needs the file (the full reason is in the log warning "Feature extraction failed for ...").
+- Next:
+  1. Re-run `analyze` on `Tudiskava.mp3` on the Mac and read the warning, now that the message points at the right step.
+  2. Real examples in docs/cli.md and docs/tutorial.md, from the Dec 19 output in #83 (after #83 merges).
+  3. PyPI setup and v2.0.0 tag (Jules).
+- Budget: stays 30.
+- Questions for Jules: same as Dec 18, plus merge #83.

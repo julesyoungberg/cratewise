@@ -76,9 +76,11 @@ def _extract_one(filepath: str, extractor_config: Dict, tag: bool = False) -> Di
     try:
         extractor = FeatureExtractor(**extractor_config)
         audio = extractor.load(filepath)
-        features = extractor.extract_audio(*audio, filepath=filepath) if audio else None
-        if features is None:
+        if audio is None:
             return {"filepath": filepath, "error": "Could not decode audio"}
+        features = extractor.extract_audio(*audio, filepath=filepath)
+        if features is None:
+            return {"filepath": filepath, "error": "Could not measure audio"}
 
         metadata = read_metadata(filepath)
         payload = {
@@ -89,7 +91,7 @@ def _extract_one(filepath: str, extractor_config: Dict, tag: bool = False) -> Di
             "checksum": compute_file_checksum(filepath),
             "metadata": metadata,
         }
-        if tag and audio is not None:
+        if tag:
             # Same decoded excerpt the features came from: tagging costs
             # measurement time here, never a second read of the file.
             tags = tagging.tag_audio(audio[0], audio[1], metadata)

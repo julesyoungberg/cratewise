@@ -435,3 +435,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. PyPI setup and v2.0.0 tag (Jules).
 - Budget: stays 30.
 - Questions for Jules: same as Dec 18, plus merge #83.
+
+### 2026-12-21
+
+- Minutes: ~15 of 30 active. Subagents: 0.
+- State: main green at d282e07 (#76). Open and green: #83 (real README output) and #84 (Dec 20, "Could not measure audio"), both reviewed with no open findings, plus the stacked log PRs #77 to #82. This entry is stacked on #84's branch and pushed without a PR, so the log PR pile does not grow.
+- Tried item 1 (why `Tudiskava.mp3` fails in `analyze`) through Remote Control on the Mac. The session never picked up the task and then stopped responding, so nothing ran. Nothing shipped.
+- Next:
+  1. Re-run the `Tudiskava.mp3` diagnosis on the Mac (ffprobe, then `extractor._load` and `_extract_all_features` with full tracebacks, in a temp library).
+  2. Real examples in docs/cli.md and docs/tutorial.md from the Dec 19 output (after #83 merges).
+  3. PyPI setup and v2.0.0 tag (Jules).
+- Budget: stays 30 (the minimum).
+- Questions for Jules: merge #83 and #84 (green, reviewed; the cloud merge is blocked without your OK), then #82 to bring in the log entries and close #77 to #81. PyPI setup. Pause the daily run while the Mac is away?

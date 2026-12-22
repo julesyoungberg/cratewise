@@ -447,3 +447,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. PyPI setup and v2.0.0 tag (Jules).
 - Budget: stays 30 (the minimum).
 - Questions for Jules: merge #83 and #84 (green, reviewed; the cloud merge is blocked without your OK), then #82 to bring in the log entries and close #77 to #81. PyPI setup. Pause the daily run while the Mac is away?
+
+### 2026-12-22
+
+- Minutes: ~20 of 30 active. Subagents: 1 (reviewer).
+- State: main green at d282e07 (#76). Open and green: #83 (real README output) and #84 ("Could not measure audio"), plus the stacked log PRs #77 to #82. This entry is stacked on the Dec 21 branch and pushed without a PR.
+- Shipped: #85, docs/cli.md and the tutorial use the real crates and the Dec 19 output (check, sort, review, groups list) instead of Minimal / Tech House. Docs only, starts from main, touches no file #83 or #84 touch. Reviewed; all six findings fixed or answered on the PR.
+- Next:
+  1. Re-run the `Tudiskava.mp3` diagnosis on the Mac (ffprobe, then `extractor._load` and `_extract_all_features` with full tracebacks, in a temp library).
+  2. Real screenshots for the tutorial from Jules's library (needs the Mac).
+  3. PyPI setup and v2.0.0 tag (Jules).
+- Budget: stays 30 (the minimum).
+- Questions for Jules: merge #83, #84 and #85 (the cloud merge is blocked without your OK), then #82 for the logs and close #77 to #81. PyPI setup.

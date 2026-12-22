@@ -213,7 +213,7 @@ Click **Overlap report** for the details:
   were left out of the fit: ones with no reference tracks, or whose tracks have
   not been analysed.
 - **Most easily confused** (only when some tracks land in the wrong group)
-  lists pairs, e.g. *52 tracks from Minimal look like Tech House*.
+  lists pairs, e.g. *12 tracks from jerseyClub look like latinClub*.
 
 The demo library in the screenshot separates perfectly, so it shows neither.
 - **Per-group accuracy** ranks the groups from least to most distinct.
@@ -302,12 +302,14 @@ or `q` to stop and resume later with `cratewise review <session>`.
 
 ```
 ────────────────────────────────────────────────────────────────────────
-New Artist - New Deep House 1   [5 left]
-0:04  122 BPM  Deep House
+Noer the Boy - Reject Projection   [12 left]
+2:29  170 BPM
 
-  1.  100%  Deep House
-  2.    0%  Techno
-  3.    0%  Drum & Bass
+  1.   64%  halftime
+  2.   13%  deepDnb
+  3.    8%  garage
+  4.    6%  footwork
+  5.    6%  jerseyClub
 
   [1-5] file it   [s] skip   [l] list all groups   [q] quit
   >

@@ -274,7 +274,7 @@ Create one group, from a folder, a playlist, or individual seed tracks, or
 create it empty.
 
 ```bash
-cratewise groups add "Deep House" --folder ~/Music/DJ/Deep
+cratewise groups add "deepDnb" --folder ~/Music/myMusic/deepDnb
 cratewise groups add "Warm-up" --playlist ~/Playlists/warmup.m3u8 --destination ~/Music/DJ/Warmup
 cratewise groups add "Rollers" --track a.flac --track b.mp3 --track c.wav --destination ~/Music/DJ/Rollers
 cratewise groups add "Someday"                     # empty group
@@ -308,9 +308,9 @@ cratewise groups list --collection "Drum library"
 My Folders:
 
   ID  Group                           Tracks  Self-check  Destination
-   1  Deep House                         412         92%  /Users/you/Music/DJ/Deep House
-   2  Tech House                         288         70%  /Users/you/Music/DJ/Tech House
-   3  Minimal                            156         60%  (none)
+   1  deepDnb                             40         80%  /Users/you/Music/myMusic/deepDnb
+   2  halftime                            39         67%  /Users/you/Music/myMusic/halftime
+   3  garage                              40         42%  (none)
 ```
 
 Self-check is filled in after [`fit`](#fit).
@@ -320,8 +320,8 @@ Self-check is filled in after [`fit`](#fit).
 List a group's destination and reference tracks.
 
 ```bash
-cratewise groups show "Deep House"
-cratewise groups show "Deep House" --limit 100
+cratewise groups show "deepDnb"
+cratewise groups show "deepDnb" --limit 100
 ```
 
 | Option | Meaning |
@@ -333,8 +333,8 @@ cratewise groups show "Deep House" --limit 100
 ### `groups rename`
 
 ```bash
-cratewise groups rename "Deep" "Deep House"
-cratewise groups rename "Deep" "Deep House" --collection "DJ folders"
+cratewise groups rename "dnb" "deepDnb"
+cratewise groups rename "dnb" "deepDnb" --collection "DJ folders"
 ```
 
 Like every group command, it takes `--collection NAME`.
@@ -345,7 +345,7 @@ Set the folder new music sorted into this group is filed into. The folder does
 not have to exist yet; it is created when something is filed there.
 
 ```bash
-cratewise groups set-destination "Minimal" ~/Music/DJ/Minimal
+cratewise groups set-destination "garage" ~/Music/myMusic/garage
 cratewise groups set-destination "Kicks" ~/Samples/Kicks --collection "Drum library"
 ```
 
@@ -358,9 +358,9 @@ the plan first and asks before touching anything; the run is recorded as a
 session named "Filing <group>", so `undo` puts everything back.
 
 ```bash
-cratewise groups file "Minimal" --mode copy --dry-run   # show the plan and stop
-cratewise groups file "Minimal" --mode move             # confirm, then do it
-cratewise undo 12                                       # the session ID it printed
+cratewise groups file "garage" --mode copy --dry-run    # show the plan and stop
+cratewise groups file "garage" --mode move              # confirm, then do it
+cratewise undo 12                                        # the session ID it printed
 ```
 
 | Option | Meaning |
@@ -376,9 +376,9 @@ cratewise undo 12                                       # the session ID it prin
 Delete a group from the collection. Its tracks stay in the library and on disk.
 
 ```bash
-cratewise groups remove "Minimal"
-cratewise groups remove "Minimal" --yes    # no confirmation prompt
-cratewise groups remove "Minimal" --collection "DJ folders"
+cratewise groups remove "garage"
+cratewise groups remove "garage" --yes    # no confirmation prompt
+cratewise groups remove "garage" --collection "DJ folders"
 ```
 
 ### `groups export`
@@ -476,13 +476,21 @@ cratewise check --refit            # fit first, then report
 | `--refit` | Fit before reporting. |
 
 ```
+Overall accuracy: 56.9%
+Reference tracks: 239 across 6 groups
+
 Group                             Tracks  Correct  Accuracy
-Minimal                              156       94       60%
-Tech House                           288      201       70%
-Deep House                           412      381       92%
+garage                                40       17       42%
+latinClub                             40       17       42%
+jerseyClub                            40       21       52%
+footwork                              40       23       57%
+halftime                              39       26       67%
+deepDnb                               40       32       80%
 
 Most easily confused:
-    52 tracks from 'Minimal' look like 'Tech House' (33%)
+    12 tracks from 'jerseyClub' look like 'latinClub' (30%)
+    12 tracks from 'latinClub' look like 'jerseyClub' (30%)
+     8 tracks from 'footwork' look like 'garage' (20%)
 ```
 
 Heavy overlap between two groups usually means they really do sound alike:
@@ -515,11 +523,14 @@ cratewise sort ~/Downloads/Pack --collection "Drum library" --no-review
 | `--review` / `--no-review` | Start the interactive review when scoring finishes (default), or just print the session number. |
 
 ```
-Session 4 (NewMusic):
-  11 to review
-  3 auto-accepted
-  1 matched nothing in this collection
+Session 1 (NewMusic):
+  12 to review
+
+Next: cratewise review 1
 ```
+
+This is the output with `--no-review`. It also says how many tracks were
+auto-accepted and how many matched nothing, when there are any.
 
 A track that is far from every group is marked **unmatched** rather than forced
 into the least-bad one.
@@ -531,17 +542,19 @@ duration, BPM, key and genre tag, then up to five suggested groups with a
 confidence.
 
 ```bash
-cratewise review 4
+cratewise review 1
 ```
 
 ```
 ────────────────────────────────────────────────────────────────────────
-Artist - Track Title   [11 left]
-6:12  124 BPM  8A  Deep House
+Noer the Boy - Reject Projection   [12 left]
+2:29  170 BPM
 
-  1.   82%  Deep House
-  2.   41%  Tech House
-  3.   12%  Minimal
+  1.   64%  halftime
+  2.   13%  deepDnb
+  3.    8%  garage
+  4.    6%  footwork
+  5.    6%  jerseyClub
 
   [1-5] file it   [s] skip   [l] list all groups   [q] quit
   >
@@ -614,9 +627,9 @@ groups without one are listed as skipped in the plan.
 ```
 Mode: move
 
-  move     01 Track.flac -> /Users/you/Music/DJ/Deep House/01 Track.flac
-  move     02 Other.mp3 -> /Users/you/Music/DJ/Tech House/02 Other.mp3
-  skipped: group has no destination folder (Minimal)
+  move     01 Track.flac -> /Users/you/Music/myMusic/halftime/01 Track.flac
+  move     02 Other.mp3 -> /Users/you/Music/myMusic/deepDnb/02 Other.mp3
+  skipped: group has no destination folder (garage)
 
 Proceed to move 2 item(s)? [y/N]:
 ```

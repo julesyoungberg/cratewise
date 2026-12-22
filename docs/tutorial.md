@@ -302,14 +302,12 @@ or `q` to stop and resume later with `cratewise review <session>`.
 
 ```
 ────────────────────────────────────────────────────────────────────────
-Noer the Boy - Reject Projection   [12 left]
-2:29  170 BPM
+New Artist - New Deep House 1   [5 left]
+0:04  122 BPM  Deep House
 
-  1.   64%  halftime
-  2.   13%  deepDnb
-  3.    8%  garage
-  4.    6%  footwork
-  5.    6%  jerseyClub
+  1.  100%  Deep House
+  2.    0%  Techno
+  3.    0%  Drum & Bass
 
   [1-5] file it   [s] skip   [l] list all groups   [q] quit
   >

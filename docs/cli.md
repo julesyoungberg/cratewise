@@ -360,7 +360,7 @@ session named "Filing <group>", so `undo` puts everything back.
 ```bash
 cratewise groups file "garage" --mode copy --dry-run    # show the plan and stop
 cratewise groups file "garage" --mode move              # confirm, then do it
-cratewise undo 12                                        # the session ID it printed
+cratewise undo 12                                       # the session ID it printed
 ```
 
 | Option | Meaning |
@@ -523,10 +523,10 @@ cratewise sort ~/Downloads/Pack --collection "Drum library" --no-review
 | `--review` / `--no-review` | Start the interactive review when scoring finishes (default), or just print the session number. |
 
 ```
-Session 1 (NewMusic):
+Session 4 (NewMusic):
   12 to review
 
-Next: cratewise review 1
+Next: cratewise review 4
 ```
 
 This is the output with `--no-review`. It also says how many tracks were
@@ -542,7 +542,7 @@ duration, BPM, key and genre tag, then up to five suggested groups with a
 confidence.
 
 ```bash
-cratewise review 1
+cratewise review 4
 ```
 
 ```
@@ -580,7 +580,7 @@ cratewise sessions --collection "Drum library"
 ```
 
 ```
-   4  November buys                open          15 tracks,   11 pending
+   4  November buys                open          15 tracks,   12 pending
    3  October buys                 committed     22 tracks,    0 pending
 ```
 
@@ -629,7 +629,7 @@ Mode: move
 
   move     01 Track.flac -> /Users/you/Music/myMusic/halftime/01 Track.flac
   move     02 Other.mp3 -> /Users/you/Music/myMusic/deepDnb/02 Other.mp3
-  skipped: group has no destination folder (garage)
+  skipped: group has no destination folder (garage, 1 track(s))
 
 Proceed to move 2 item(s)? [y/N]:
 ```

@@ -459,3 +459,15 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
   3. PyPI setup and v2.0.0 tag (Jules).
 - Budget: stays 30 (the minimum).
 - Questions for Jules: merge #83, #84 and #85 (the cloud merge is blocked without your OK), then #82 for the logs and close #77 to #81. PyPI setup.
+
+### 2026-12-23
+
+- Minutes: ~10 of 30 active. Subagents: 0.
+- State: main unchanged at d282e07 (#76). #83, #84 and #85 are green, clean and reviewed, still waiting on the Dec 22 merge card. No open issues. This entry is stacked on the Dec 22 branch and pushed without a PR.
+- Nothing shipped. Every remaining item needs the Mac or Jules. The Mac lists Remote Control as served, but the music-cluster folder is no longer approved, so starting a session would leave another approval prompt for Jules; skipped while the merge card is unanswered.
+- Next:
+  1. Re-run the `Tudiskava.mp3` diagnosis on the Mac (ffprobe, then `extractor._load` and `_extract_all_features` with full tracebacks, in a temp library).
+  2. Real screenshots for the tutorial from Jules's library (needs the Mac).
+  3. PyPI setup and v2.0.0 tag (Jules).
+- Budget: stays 30 (the minimum).
+- Questions for Jules: merge #83, #84 and #85, then #82 for the logs and close #77 to #81. PyPI setup. Pause the daily run until you are back?

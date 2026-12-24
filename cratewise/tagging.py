@@ -23,8 +23,10 @@ the snare over a straight kick.
 
 **Genre** — tempo and beat type first (a 2-step at 132 is garage, at 172
 it is drum & bass), then timbre and energy to split neighbours like house
-and tech house. The file's own genre tag, when it names one of these, is
-counted as evidence.
+and tech house. A few genres are told by what the low end or the percussion
+plays: amapiano's log drum on the off sixteenths, afro house's syncopated
+percussion over a straight kick, dancehall's 3+3+2 kick. The file's own
+genre tag, when it names one of these, is counted as evidence.
 
 **Energy** (1-10) — loudness, onset density, brightness and tempo.
 
@@ -53,7 +55,8 @@ logger = logging.getLogger(__name__)
 
 #: Bumped whenever a rule or a measurement changes, so stale tags can be found
 #: and re-run without re-running everything.
-TAGGER_VERSION = "3"  # 2: EDM key profiles, key gate 0.10. 3: off-grid kicks, soft breaks
+TAGGER_VERSION = "4"  # 2: EDM key profiles, key gate 0.10. 3: off-grid kicks, soft breaks.
+# 4: amapiano, afro house, gqom and dancehall
 
 
 # ----------------------------------------------------------------------
@@ -83,6 +86,8 @@ GENRES: Tuple[Term, ...] = (
     Term("deep_house", "Deep House"),
     Term("house", "House"),
     Term("tech_house", "Tech House"),
+    Term("afro_house", "Afro House"),
+    Term("amapiano", "Amapiano"),
     Term("techno", "Techno"),
     Term("hard_techno", "Hard Techno"),
     Term("trance", "Trance"),
@@ -93,7 +98,9 @@ GENRES: Tuple[Term, ...] = (
     Term("dubstep", "Dubstep"),
     Term("trap", "Trap"),
     Term("baile_funk", "Baile Funk"),
+    Term("gqom", "Gqom"),
     Term("reggaeton", "Reggaeton"),
+    Term("dancehall", "Dancehall"),
     Term("hip_hop", "Hip Hop"),
     Term("downtempo", "Downtempo"),
     Term("ambient", "Ambient"),
@@ -599,6 +606,10 @@ def mood_scores(d: Dict[str, Any], energy: float, beat: Optional[str] = None) ->
 
 # Keywords in a file's own genre tag that vote for one of ours.
 _GENRE_KEYWORDS: Dict[str, Tuple[str, ...]] = {
+    # Afro house goes ahead of "house" and "tech house", which its tags contain.
+    "afro_house": ("afro house", "afrohouse", "afro tech", "3-step", "3 step"),
+    "amapiano": ("amapiano", "private school", "log drum"),
+    "gqom": ("gqom",),
     "deep_house": ("deep house",),
     "tech_house": ("tech house",),
     "house": ("house",),
@@ -613,6 +624,7 @@ _GENRE_KEYWORDS: Dict[str, Tuple[str, ...]] = {
     "trap": ("trap",),
     "baile_funk": ("baile", "funk carioca", "brazilian funk", "funk mandelao", "mandelão"),
     "reggaeton": ("reggaeton", "dembow", "perreo", "latin urban"),
+    "dancehall": ("dancehall", "dance hall", "bashment"),
     "hip_hop": ("hip hop", "hip-hop", "rap", "boom bap"),
     "downtempo": ("downtempo", "chillout", "trip hop", "lo-fi", "lofi"),
     "ambient": ("ambient", "drone"),
@@ -628,6 +640,41 @@ def genre_from_tag(tag: Optional[str]) -> Optional[str]:
         if any(word in text for word in words):
             return key
     return None
+
+
+def _kick_grid_offset(kick: np.ndarray) -> int:
+    """How many sixteenths the kick's own beat sits after the measured beat.
+
+    A grid locked a sixteenth off the kick would make every kick look
+    syncopated, so the off-beat measures below are read on the kick's grid.
+    """
+    return max(range(4), key=lambda offset: float(np.min(kick[offset::4])))
+
+
+def _off_beat_measures(groove: Dict[str, Any]) -> Dict[str, float]:
+    """What the low end and the percussion play between the beats, from the bar.
+
+    - ``log_drum``: the two strongest low-end hits on odd sixteenths. A house
+      bassline sits on the even off-beats; amapiano's log drum lands on the odd
+      ones.
+    - ``percussion``: how far the strongest off-beat hits in the snare band
+      stand above the rest of them. Shakers bleeding into the band fill every
+      step evenly and score near 0; congas and toms in a pattern stand out.
+    - ``tresillo_kick``: the low end on the 3+3+2, read from its best beat.
+    """
+    pattern = groove.get("pattern") or {}
+    if not all(pattern.get(band) for band in ("kick", "snare")):
+        return {"log_drum": 0.0, "percussion": 0.0, "tresillo_kick": 0.0}
+    kick = rhythm.sixteenths(pattern["kick"])
+    snare = rhythm.sixteenths(pattern["snare"])
+    offset = _kick_grid_offset(kick)
+    kick, snare = np.roll(kick, -offset), np.roll(snare, -offset)
+    off_snare = snare[OFF_QUARTERS]
+    return {
+        "log_drum": float(np.mean(np.sort(kick[1::2])[-2:])),
+        "percussion": float(np.mean(np.sort(off_snare)[-3:]) - np.median(off_snare)),
+        "tresillo_kick": max(float(np.mean(np.roll(kick, -4 * t)[TRESILLO])) for t in range(4)),
+    }
 
 
 def genre_scores(
@@ -654,7 +701,14 @@ def genre_scores(
         return gate * tempo * (_mean(character) if len(character) else 1.0)
 
     four = is_("four_on_floor")
+    has_beat = 0.0 if beat in (None, "beatless") else 1.0
     key_strength = _ramp(float(d.get("key_strength", 0.0)), 0.2, 0.5)
+    off_beat = _off_beat_measures(groove)
+    # Thresholds are for one clear hit (1.0 in a hand-built bar); measured bars
+    # run lower, and these have not yet been checked against labelled audio.
+    log_drum = _ramp(off_beat["log_drum"], 0.35, 0.6)
+    percussion = _ramp(off_beat["percussion"], 0.3, 0.6)
+    tresillo_kick = _ramp(off_beat["tresillo_kick"], 0.45, 0.75)
     scores = {
         "deep_house": rule(
             four,
@@ -665,6 +719,17 @@ def genre_scores(
         "tech_house": rule(
             four, _window(bpm, 123, 130), [_ramp(energy, 0.45, 0.7), 1.0 - bright, low]
         ),
+        # The kick and the clap of house, with congas and toms playing between
+        # the beats; usually minor and rolling rather than bright.
+        "afro_house": rule(
+            four * percussion,
+            _window(bpm, 118, 126),
+            [_ramp(energy, 0.35, 0.6), 0.5 + 0.5 * max(moods["hypnotic"], moods["dark"])],
+        ),
+        # Any beat: the kick may be four to the floor, on one and three, or
+        # barely there. What marks it is the log drum, a pitched bass on the off
+        # sixteenths, at a tempo slower than house.
+        "amapiano": rule(has_beat * log_drum, _window(bpm, 108, 118), [low, 0.6 + 0.4 * swing]),
         "techno": rule(
             four, _window(bpm, 126, 142), [_ramp(energy, 0.5, 0.75), 0.5 + 0.5 * moods["hypnotic"]]
         ),
@@ -683,9 +748,24 @@ def genre_scores(
         "jungle": rule(is_("breakbeat"), _window(bpm, 155, 180)),
         "dubstep": rule(is_("half_time"), _window(bpm, 135, 150), [1.0 - 0.5 * hat_busy, low]),
         "trap": rule(is_("half_time"), _window(bpm, 130, 160), [hat_busy, low]),
-        "baile_funk": rule(is_("baile_funk"), _window(bpm, 120, 155)),
+        # Tamborzão is played from 126 up (classic 130, mandelão 135-150);
+        # below that the same broken low end is more often gqom.
+        "baile_funk": rule(is_("baile_funk"), _window(bpm, 126, 155)),
+        # Broken, tom-heavy kicks with no kick on every beat, dark and sparse.
+        "gqom": rule(
+            max(is_("baile_funk"), is_("breakbeat")),
+            _window(bpm, 118, 126),
+            [moods["dark"], 1.0 - bright, low],
+        ),
         "reggaeton": rule(is_("dembow"), _window(bpm, 85, 110)),
-        "hip_hop": rule(is_("backbeat"), _window(bpm, 70, 100)),
+        # The kick plays the 3+3+2 under a backbeat, which reads as a backbeat or,
+        # with the kick that busy, as a slow tamborzão. Reggaeton keeps the kick
+        # straight under a 3+3+2 snare.
+        "dancehall": rule(
+            max(is_("backbeat"), is_("baile_funk")) * tresillo_kick, _window(bpm, 88, 108)
+        ),
+        # A kick on the 3+3+2 is dancehall's, not boom bap's.
+        "hip_hop": rule(is_("backbeat"), _window(bpm, 70, 100), [1.0 - tresillo_kick]),
         "downtempo": rule(
             max(is_("backbeat"), 0.6 * is_("beatless")),
             _window(bpm, 60, 105),

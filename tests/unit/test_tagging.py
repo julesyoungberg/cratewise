@@ -215,10 +215,34 @@ def test_no_pattern_is_beatless():
         ({"kick": [0, 3, 6, 8, 11, 14], "snare": [4, 12], "bpm": 130}, "baile_funk"),
         ({"kick": [0, 4, 8, 12], "snare": [3, 6, 11, 14], "bpm": 95}, "reggaeton"),
         ({"kick": [0, 7, 8], "snare": [4, 12], "bpm": 88}, "hip_hop"),
+        # Congas between the beats of a house groove.
+        ({"kick": [0, 4, 8, 12], "snare": [4, 6, 10, 12, 14], "bpm": 122}, "afro_house"),
+        # A log drum on the odd sixteenths, slower than house.
+        ({"kick": [0, 3, 4, 8, 11, 12], "snare": [4, 12], "bpm": 113, "swing": 0.4}, "amapiano"),
+        ({"kick": [0, 3, 6, 8, 11, 14], "snare": [4, 12], "bpm": 122}, "gqom"),
+        ({"kick": [0, 3, 6, 8, 11, 14], "snare": [4, 12], "bpm": 100}, "dancehall"),
     ],
 )
 def test_tempo_and_beat_pick_the_genre(spec, expected):
     assert tagging.tag(descriptors(groove(**spec))).genre == expected
+
+
+def test_a_house_bassline_is_not_a_log_drum():
+    """A rolling bassline on the even off-beats is house; the log drum is on the odd ones."""
+    rolling = groove(kick=[0, 2, 4, 6, 8, 10, 12, 14], snare=[4, 12], bpm=116)
+    assert tagging.tag(descriptors(rolling)).scores["genre"]["amapiano"] == 0.0
+
+
+def test_a_late_beat_grid_does_not_make_a_kick_a_log_drum():
+    """Kicks a sixteenth after the measured beat land on odd steps, but are still on the beat."""
+    late = groove(kick=[1, 5, 9, 13], snare=[5, 13], bpm=116)
+    assert tagging.tag(descriptors(late)).scores["genre"]["amapiano"] == 0.0
+
+
+def test_shakers_bleeding_into_the_snare_band_are_not_afro_percussion():
+    """A band that is busy on every step has no pattern between the beats."""
+    shakers = groove(kick=[0, 4, 8, 12], snare=list(range(16)), bpm=122)
+    assert tagging.tag(descriptors(shakers)).scores["genre"]["afro_house"] == 0.0
 
 
 def test_same_beat_different_tempo_different_genre():
@@ -248,6 +272,11 @@ def test_the_files_genre_tag_tips_a_close_call():
         ("Drum & Bass / Liquid", "drum_and_bass"),
         ("UKG", "uk_garage"),
         ("Funk Carioca", "baile_funk"),
+        ("Afro House", "afro_house"),
+        ("Afro Tech", "afro_house"),
+        ("Amapiano", "amapiano"),
+        ("Gqom", "gqom"),
+        ("Dancehall", "dancehall"),
         ("Polka", None),
         (None, None),
     ],

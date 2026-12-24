@@ -220,7 +220,7 @@ in the words you would use with another DJ.
 | Tag | What it is |
 | --- | --- |
 | **Beat type** | Four to the floor, half-time, 2-step, breaks, baile funk (tamborzão), dembow, backbeat or beatless, and whether it swings |
-| **Genre** | House, deep house, tech house, techno, hard techno, trance, UK garage, breaks, drum & bass, jungle, dubstep, trap, baile funk, reggaeton, hip hop, downtempo, ambient |
+| **Genre** | House, deep house, tech house, afro house, amapiano, techno, hard techno, trance, UK garage, breaks, drum & bass, jungle, dubstep, trap, baile funk, gqom, reggaeton, dancehall, hip hop, downtempo, ambient |
 | **Mood** | One or two of dark, euphoric, melancholic, aggressive, chill, hypnotic, groovy |
 | **Energy** | 1 to 10 |
 | **Danceability** | 0 to 1 |

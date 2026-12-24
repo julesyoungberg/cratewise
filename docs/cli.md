@@ -758,7 +758,7 @@ cratewise tags find --beat two_step --swung --min-danceability 0.7 --limit 100
 
 | Option | Values |
 | --- | --- |
-| `--genre` | `deep_house`, `house`, `tech_house`, `techno`, `hard_techno`, `trance`, `uk_garage`, `breaks`, `drum_and_bass`, `jungle`, `dubstep`, `trap`, `baile_funk`, `reggaeton`, `hip_hop`, `downtempo`, `ambient` |
+| `--genre` | `deep_house`, `house`, `tech_house`, `afro_house`, `amapiano`, `techno`, `hard_techno`, `trance`, `uk_garage`, `breaks`, `drum_and_bass`, `jungle`, `dubstep`, `trap`, `baile_funk`, `gqom`, `reggaeton`, `dancehall`, `hip_hop`, `downtempo`, `ambient` |
 | `--beat` | `four_on_floor`, `half_time`, `two_step`, `breakbeat`, `baile_funk`, `dembow`, `backbeat`, `beatless` |
 | `--mood` | `dark`, `euphoric`, `melancholic`, `aggressive`, `chill`, `hypnotic`, `groovy` |
 | `--min-energy N`, `--max-energy N` | Energy level, 1–10. |

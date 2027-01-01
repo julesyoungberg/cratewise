@@ -543,3 +543,12 @@ Log of the scheduled "Daily Project Work: Music Cluster" runs. Newest last.
 - Next: same as Dec 23 (Tudiskava.mp3 diagnosis on the Mac, real tutorial screenshots, PyPI setup and v2.0.0 tag).
 - Budget: stays 30 (the minimum).
 - Questions for Jules: same as Dec 23.
+
+### 2027-01-01
+
+- Minutes: ~5 of 30 active. Subagents: 0.
+- State: main green at d282e07 (#76). #83, #84 and #85 green, clean and reviewed, still waiting on the Dec 22 merge card. #86 (afro genre tags) is another thread's; left alone. No open issues. This entry is stacked on the Dec 31 branch and pushed without a PR.
+- Nothing shipped. Every remaining item needs the Mac or Jules.
+- Next: same as Dec 23 (Tudiskava.mp3 diagnosis on the Mac, real tutorial screenshots, PyPI setup and v2.0.0 tag).
+- Budget: stays 30 (the minimum).
+- Questions for Jules: same as Dec 23.
